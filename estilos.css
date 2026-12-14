@@ -1516,3 +1516,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-siz
 .content>.view .text-button{white-space:normal;overflow-wrap:anywhere;max-width:100%}
 #wishBody>.cal-event{margin-inline:0}
 }
+
+.brand-app-icon{width:48px;height:48px;border-radius:13px;flex:none;border:1px solid var(--border)}
+.owner-filter{display:grid;gap:6px;margin-block:16px;min-width:0}.owner-filter label{font-size:15px;font-weight:650}.owner-filter select{width:100%;min-height:48px;font-size:16px;padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text)}
+.trip-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}.trip-cover-card{overflow:hidden;padding:0 0 12px!important;border:1px solid var(--border)!important;border-radius:18px!important;cursor:pointer}.trip-cover-card>strong,.trip-cover-card>p{display:block;margin:10px 16px}.trip-cover-card>strong{font-size:22px}.trip-cover-card>button{margin:0 16px;min-height:44px}.trip-cover-art{height:140px;background:radial-gradient(circle at 75% 26%,#f2d5a5 0 12%,transparent 12.5%),linear-gradient(155deg,transparent 54%,#91aa96 54.5% 72%,transparent 72.5%),linear-gradient(25deg,#b8c9b4 35%,transparent 35.5%),linear-gradient(170deg,#dce7ed 65%,#e9d8bd 65.5%);background-color:#dce7ed}
+.trip-cover-card:nth-child(3n+2) .trip-cover-art{filter:hue-rotate(25deg)}.trip-cover-card:nth-child(3n+3) .trip-cover-art{filter:hue-rotate(-25deg)}
