@@ -6,12 +6,200 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f6f5f0">
   <title>SinDramas | Nuestra vida organizada</title>
- <link rel="stylesheet" href="./estilos.css?v=4">
+ <link rel="stylesheet" href="estilos.css?v=6">
 </head>
 
 <body>
 
-<div class="app">
+<!-- =========================================
+     SINDRAMAS - PANTALLA DE ACCESO
+========================================= -->
+
+<main id="authScreen" class="auth-screen">
+
+  <section class="auth-card">
+
+    <div class="auth-brand">
+      <div class="auth-mark">S</div>
+      <div>
+        <h1>SinDramas</h1>
+        <p>Vuestro espacio compartido</p>
+      </div>
+    </div>
+
+    <div class="auth-heading">
+      <p class="auth-eyebrow">BIENVENIDOS</p>
+      <h2>Todo en orden.<br>Juntos.</h2>
+      <p id="authSubtitle">
+        Organizarnos mejor también es cuidarnos.
+      </p>
+    </div>
+
+    <!-- REGISTRO E INICIO DE SESION -->
+
+    <form id="authForm">
+
+      <div class="auth-field">
+        <label for="authEmail">Correo electrónico</label>
+        <input
+          id="authEmail"
+          type="email"
+          placeholder="tu@email.com"
+          autocomplete="email"
+          required
+        >
+      </div>
+
+      <div class="auth-field">
+        <label for="authPassword">Contraseña</label>
+        <input
+          id="authPassword"
+          type="password"
+          placeholder="Mínimo 8 caracteres"
+          minlength="8"
+          autocomplete="current-password"
+          required
+        >
+      </div>
+
+      <button id="authSubmit" class="auth-main-button" type="submit">
+        Entrar
+      </button>
+
+    </form>
+
+    <button
+      id="toggleAuthMode"
+      class="auth-secondary-button"
+      type="button"
+    >
+      ¿No tienes cuenta? Crear cuenta
+    </button>
+
+    <!-- CREAR O UNIRSE A UN HOGAR -->
+
+    <section id="householdSetup" hidden>
+
+      <div class="auth-divider"></div>
+
+      <h3>Vuestro hogar 🏡</h3>
+
+      <p class="auth-description">
+        Puedes crear un hogar nuevo o unirte al que ya ha creado tu pareja.
+      </p>
+
+      <form id="createHouseholdForm">
+
+        <div class="auth-field">
+          <label for="householdName">Nombre del hogar</label>
+          <input
+            id="householdName"
+            type="text"
+            value="Nuestro hogar"
+            maxlength="80"
+          >
+        </div>
+
+        <button
+          id="createHouseholdButton"
+          class="auth-main-button"
+          type="submit"
+        >
+          Crear hogar
+        </button>
+
+      </form>
+
+      <div class="auth-divider"></div>
+
+      <form id="joinHouseholdForm">
+
+        <div class="auth-field">
+          <label for="inviteCode">Código de invitación</label>
+          <input
+            id="inviteCode"
+            type="text"
+            placeholder="Introduce el código"
+            autocomplete="off"
+            required
+          >
+        </div>
+
+        <button
+          id="joinHouseholdButton"
+          class="auth-secondary-action"
+          type="submit"
+        >
+          Unirme al hogar
+        </button>
+
+      </form>
+
+    </section>
+
+    <!-- HOGAR CONFIGURADO -->
+
+    <section id="readyPanel" hidden>
+
+      <div class="auth-divider"></div>
+
+      <div class="ready-icon">✓</div>
+
+      <h3>¡Ya estáis dentro!</h3>
+
+      <p class="auth-description">
+        Tu cuenta está vinculada al hogar compartido.
+      </p>
+
+      <div class="auth-info-box">
+        <small>CUENTA</small>
+        <strong id="readyEmail"></strong>
+
+        <small>VUESTRO HOGAR</small>
+        <strong id="readyHouseholdName"></strong>
+
+        <small>CÓDIGO DE INVITACIÓN</small>
+        <strong id="readyInviteCode" class="invite-code"></strong>
+
+        <button
+          id="copyInviteButton"
+          class="auth-secondary-action"
+          type="button"
+        >
+          Copiar código
+        </button>
+      </div>
+
+      <p class="auth-next-step">
+        Siguiente paso: conectar vuestras tareas y compras con la nube.
+      </p>
+
+      <button
+        id="signOutButton"
+        class="auth-secondary-button"
+        type="button"
+      >
+        Cerrar sesión
+      </button>
+
+    </section>
+
+    <p
+      id="authMessage"
+      class="auth-message"
+      role="status"
+      aria-live="polite"
+    ></p>
+
+    <p class="auth-footer">
+      Un equipo, una casa y cero dramas.
+    </p>
+
+  </section>
+
+</main>
+
+<div class="app" id="appContent" hidden>
 
   <!-- CABECERA -->
   <header class="topbar">
@@ -822,6 +1010,8 @@ document.getElementById("taskDate").value = todayString();
 renderAll();
 
 </script>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js?v=1"></script>
+<script src="auth.js?v=1"></script>
 </body>
 </html>
