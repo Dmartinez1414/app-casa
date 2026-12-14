@@ -300,13 +300,14 @@
 
         </div>
 
+        <div class="panel"><div class="panel-heading"><div><h3>Próximos planes</h3><p>Vuestra agenda de los próximos 7 días</p></div><button class="text-button" data-go="calendario">Ver agenda</button></div><div id="homePlans" aria-live="polite">Cargando agenda…</div></div>
         <div class="dashboard-grid">
 
           <div class="panel">
             <div class="panel-heading">
               <div>
-                <h3>Próximas tareas</h3>
-                <p>Lo que tenemos pendiente</p>
+                <h3>Tareas pendientes de hoy</h3>
+                <p>Lo que toca hacer hoy</p>
               </div>
               <button class="text-button" data-go="tareas">Ver todas </button>
             </div>
@@ -851,16 +852,13 @@ function renderHome() {
 
   const preview = document.getElementById("homeTasks");
 
-  const pendingTasks = tasks
-    .filter(task => !task.done)
-    .sort((a, b) => a.date.localeCompare(b.date))
-    .slice(0, 4);
+  const pendingTasks = today;
 
   if (pendingTasks.length === 0) {
     preview.innerHTML = `
       <div class="empty-state">
         <span></span>
-        <strong>No tenéis tareas pendientes.</strong>
+        <strong>No tenéis tareas pendientes para hoy.</strong>
       </div>
     `;
   } else {
@@ -892,7 +890,7 @@ renderAll();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.105.0"></script>
 <script src="supabase-config.js?v=1"></script>
-<script src="cloud.js?v=1"></script>
+<script src="cloud.js?v=2"></script>
 <script src="calendar.js?v=2"></script><script src="auth.js?v=4"></script>
 <script>if("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(console.error);</script>
 </body>
