@@ -2,7 +2,7 @@ let sdLastSnapshot="";
 let sdContext=null, sdTimer=null, sdBusy=false, sdLoading=false;
 const repeatCodes={Ninguna:"none",Diaria:"daily",Semanal:"weekly",Mensual:"monthly",Anual:"yearly"};
 const repeatLabels=Object.fromEntries(Object.entries(repeatCodes).map(([k,v])=>[v,k]));
-function sdStatus(msg){document.getElementById("sdStatus").textContent=msg;}
+function sdStatus(msg){document.getElementById("sdStatus").textContent=msg;if(msg){const d=document.querySelector("dialog[open] .entry-error");if(d)d.textContent=msg;}}
 function assignment(id){const v=document.getElementById(id).value;return {assignment_type:v==="Ambos"?"shared":"individual",assigned_to_user_id:v==="Ambos"?null:v};}
 function sdOwner(row,ctx){return row.assigned_to_user_id ? (row.assigned_to_user_id===ctx.user?"Yo":"Mi pareja"):"Ambos";}
 async function sdRefresh(){
@@ -13,8 +13,8 @@ async function sdRefresh(){
  if(ctx!==sdContext)return;
  if(t.error||s.error)throw t.error||s.error;
  tasks=t.data.map(x=>({id:x.id,title:x.title,owner:sdOwner(x,ctx),assignedId:x.assigned_to_user_id,category:x.category,date:x.due_date||"9999-12-31",repeat:repeatLabels[x.repeat_rule]||"Ninguna",done:x.is_done}));
- shopping=s.data.map(x=>({id:x.id,name:x.name,quantity:x.quantity,owner:sdOwner(x,ctx),done:x.is_done}));
- const snapshot=JSON.stringify([tasks,shopping]);if(snapshot!==sdLastSnapshot){sdLastSnapshot=snapshot;renderAll()}sdStatus("");
+ shopping=s.data.map(x=>({id:x.id,name:x.name,quantity:x.quantity,assignedId:x.assigned_to_user_id,owner:sdOwner(x,ctx),done:x.is_done}));
+ const snapshot=JSON.stringify([tasks,shopping]);if(snapshot!==sdLastSnapshot&&!document.querySelector("dialog[open]")&&!document.querySelector(".swipe-open")){sdLastSnapshot=snapshot;renderAll()}sdStatus("");
  await sdHomePlans(ctx);
  }catch(e){if(ctx===sdContext)sdStatus("Sin conexión o error de sincronización. Se reintentará.");}
  finally{sdLoading=false;}
