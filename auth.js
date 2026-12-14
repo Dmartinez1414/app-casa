@@ -203,6 +203,8 @@
   async function loadUserAndHousehold(session) {
 
     if (!session) {
+      document.getElementById("appContent").hidden = true;
+      if (window.sdDisconnect) window.sdDisconnect();
       authScreen.hidden = false;
       showLogin();
       return;
@@ -230,7 +232,8 @@
       if (memberError) throw memberError;
 
       if (!membership) {
-        showHouseholdSetup();
+        showLogin();
+        showMessage("Acceso reservado a los miembros del hogar.", "error");
         return;
       }
 
@@ -258,6 +261,9 @@
       currentInviteCode = household.invite_code;
 
       showReadyPanel();
+      authScreen.hidden = true;
+      document.getElementById("appContent").hidden = false;
+      if (window.sdConnect) await window.sdConnect(sb, session, household);
 
     } catch (error) {
       console.error("Error al consultar el hogar:", error);
