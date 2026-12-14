@@ -36,6 +36,13 @@ window.sdDisconnect=()=>{clearInterval(sdTimer);sdContext=null;sdLastSnapshot=""
 window.sdConnect=async(sb,session,household)=>{
  window.sdDisconnect();
  const ctx={sb,user:session.user.id,home:household.id};sdContext=ctx;
+ const isDani=(session.user.email||"").split("@")[0].toLowerCase()==="danimartinez1414";
+ const own=document.querySelector('.owner-segments [data-owner="Yo"]');
+ const partner=document.querySelector('.owner-segments [data-owner="Mi pareja"]');
+ if(own)own.textContent=isDani?"Dani":"Marta";
+ if(partner)partner.textContent=isDani?"Marta":"Dani";
+ setTaskOwner("all");
+
  const {data,error}=await sb.from("sd_household_members").select("user_id").eq("household_id",ctx.home);
  if(ctx!==sdContext)return;
  if(error)throw error;
