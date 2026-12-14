@@ -1,0 +1,24 @@
+:root {
+  --color-principal: #B4532F;  /* terracota */
+  --color-fondo: #FBF4EA;      /* crema */
+  --color-tarjeta: #FFFFFF;
+  --color-texto: #3E2C23;      /* marrón oscuro */
+  --redondeado: 20px;
+}
+
+body {
+  margin: 0;
+  padding: 24px;
+  font-family: system-ui, sans-serif;
+  background: var(--color-fondo);
+  color: var(--color-texto);
+}
+
+h1 { color: var(--color-principal); }
+
+.tarjeta {
+  background: var(--color-tarjeta);
+  border-radius: var(--redondeado);
+  padding: 16px;
+  margin-bottom: 16px;
+}
