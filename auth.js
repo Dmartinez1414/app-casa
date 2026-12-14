@@ -19,6 +19,11 @@
   const joinHouseholdForm = document.getElementById("joinHouseholdForm");
   const readyPanel = document.getElementById("readyPanel");
 
+  const emailField = document.getElementById("authEmail");
+  const emailKey = "sindramas_last_email";
+  function rememberEmail(email) { try { if(email) localStorage.setItem(emailKey,email); } catch {} }
+  try { emailField.value = localStorage.getItem(emailKey) || emailField.value; } catch {}
+  emailField.autocomplete = "username";
   let isSignUp = false;
   let currentInviteCode = "";
 
@@ -224,6 +229,7 @@
   // =============================================
 
   async function loadUserAndHousehold(session) {
+    if(session?.user?.email) rememberEmail(session.user.email);
 
     if (!session) {
       document.getElementById("appContent").hidden = true;
