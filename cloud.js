@@ -6,7 +6,7 @@ function sdStatus(msg){document.getElementById("sdStatus").textContent=msg;if(ms
 function assignment(id){const v=document.getElementById(id).value;return {assignment_type:v==="Ambos"?"shared":"individual",assigned_to_user_id:v==="Ambos"?null:v};}
 function sdOwner(row,ctx){return row.assigned_to_user_id ? (row.assigned_to_user_id===ctx.user?"Yo":"Mi pareja"):"Ambos";}
 async function sdRefresh(){
- const ctx=sdContext;if(!ctx||sdLoading)return;
+ const ctx=sdContext;if(!ctx||sdLoading||document.hidden)return;
  sdLoading=true;
  try{
  const [t,s]=await Promise.all(["sd_tasks","sd_shopping_items"].map(table=>ctx.sb.from(table).select("*").eq("household_id",ctx.home).order("created_at")));
@@ -14,7 +14,7 @@ async function sdRefresh(){
  if(t.error||s.error)throw t.error||s.error;
  tasks=t.data.map(x=>({id:x.id,title:x.title,owner:sdOwner(x,ctx),assignedId:x.assigned_to_user_id,category:x.category,date:x.due_date||"9999-12-31",repeat:repeatLabels[x.repeat_rule]||"Ninguna",done:x.is_done}));
  shopping=s.data.map(x=>({id:x.id,name:x.name,quantity:x.quantity,assignedId:x.assigned_to_user_id,owner:sdOwner(x,ctx),done:x.is_done}));
- const snapshot=JSON.stringify([tasks,shopping]);if(snapshot!==sdLastSnapshot&&!document.querySelector("dialog[open]")&&!document.querySelector(".swipe-open")){sdLastSnapshot=snapshot;renderAll()}sdStatus("");
+ const snapshot=JSON.stringify([todayString(),tasks,shopping]);if(snapshot!==sdLastSnapshot&&!document.querySelector("dialog[open]")&&!document.querySelector(".swipe-open")){sdLastSnapshot=snapshot;renderAll()}sdStatus("");
  await sdHomePlans(ctx);
  }catch(e){if(ctx===sdContext)sdStatus("Sin conexión o error de sincronización. Se reintentará.");}
  finally{sdLoading=false;}
@@ -29,7 +29,7 @@ async function sdWrite(table,action,data,id){
  else q=q.delete().eq("id",id).eq("household_id",ctx.home);
  const res=await q.select("id");if(res.error)throw res.error;
  if(!res.data.length)throw Error("No se ha modificado el elemento");
- await sdRefresh();return true;
+ if(ctx!==sdContext)return false;sdLastSnapshot="";await sdRefresh();return true;
  }catch(e){sdStatus("No se ha guardado: "+e.message);return false;}finally{sdBusy=false;}
 }
 window.sdDisconnect=()=>{clearInterval(sdTimer);sdContext=null;sdLastSnapshot="";document.querySelectorAll("dialog[open]").forEach(d=>d.close());tasks=[];shopping=[];renderAll();document.getElementById("homePlans").textContent="Cargando agenda…";sdStatus("");};
@@ -53,6 +53,7 @@ window.sdConnect=async(sb,session,household)=>{
  document.getElementById("sdLogout").onclick=async()=>{const {error}=await sb.auth.signOut({scope:"local"});if(error)sdStatus(error.message);};
  await sdRefresh();if(ctx===sdContext)sdTimer=setInterval(sdRefresh,5000);
 };
+document.addEventListener("close",()=>{if(sdContext)sdRefresh()},true);
 window.addEventListener("focus",sdRefresh);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)sdRefresh();});
 
