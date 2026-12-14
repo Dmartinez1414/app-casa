@@ -103,6 +103,7 @@
     config.SUPABASE_PUBLISHABLE_KEY,
     {
       auth: {
+        experimental: { passkey: true },
         persistSession: true,
         autoRefreshToken: true,
         detectSessionInUrl: true
@@ -114,6 +115,28 @@
   // REGISTRO E INICIO DE SESION
   // =============================================
 
+  const passkeyLogin = document.createElement("button");
+  passkeyLogin.type = "button";
+  passkeyLogin.className = "primary-button";
+  passkeyLogin.textContent = "Entrar con Face ID o huella";
+  authForm.append(passkeyLogin);
+  const enroll = document.createElement("button");
+  enroll.type = "button";
+  enroll.textContent = "Configurar acceso biométrico";
+  enroll.className = "primary-button";
+  document.getElementById("appContent").prepend(enroll);
+  async function biometric(button, method) {
+    button.disabled = true;
+    try {
+      if (!window.PublicKeyCredential || typeof sb.auth[method] !== "function") throw Error("Acceso biométrico no disponible en este dispositivo.");
+      const {error} = await sb.auth[method]();
+      if(error) throw error;
+      if(method === "registerPasskey") alert("Clave de acceso registrada. Puedes usarla al iniciar sesión.");
+    } catch(e) { if(method === "registerPasskey") alert(e.message); else showMessage(e.message,"error"); }
+    finally {button.disabled=false;}
+  }
+  passkeyLogin.onclick=()=>biometric(passkeyLogin,"signInWithPasskey");
+  enroll.onclick=()=>biometric(enroll,"registerPasskey");
   toggleAuthMode.addEventListener("click", () => {
     isSignUp = !isSignUp;
 
