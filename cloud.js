@@ -29,7 +29,7 @@ async function sdWrite(table,action,data,id){
  else q=q.delete().eq("id",id).eq("household_id",ctx.home);
  const res=await q.select("id");if(res.error)throw res.error;
  if(!res.data.length)throw Error("No se ha modificado el elemento");
- if(ctx!==sdContext)return false;sdLastSnapshot="";await sdRefresh();return true;
+ if(ctx!==sdContext)return false;sdLastSnapshot="";if(ctx!==sdContext)return false;await sdRefresh();return ctx===sdContext;
  }catch(e){sdStatus("No se ha guardado: "+e.message);return false;}finally{sdBusy=false;}
 }
 window.sdDisconnect=()=>{clearInterval(sdTimer);sdContext=null;sdLastSnapshot="";document.querySelectorAll("dialog[open]").forEach(d=>d.close());tasks=[];shopping=[];renderAll();document.getElementById("homePlans").textContent="Cargando agenda…";sdStatus("");};
@@ -68,3 +68,5 @@ async function sdHomePlans(ctx){
  for(const ev of data){const row=document.createElement("div");row.className="cal-event";row.style.borderLeftColor="#b49b85";const title=document.createElement("strong");title.textContent=ev.title;const detail=document.createElement("p");detail.style.fontSize="14px";detail.textContent=[ev.day===start?"Hoy":new Date(ev.day+"T12:00:00").toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"short"}),ev.event_time?.slice(0,5),ev.participant,ev.category].filter(Boolean).join(" · ");row.append(title,detail);el.append(row);}
  }catch(e){if(ctx===sdContext)el.textContent="No se ha podido actualizar la agenda. Se reintentará.";}
 }
+
+document.addEventListener("close",()=>{if(sdContext)sdRefresh()},true);
