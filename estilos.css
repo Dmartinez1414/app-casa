@@ -1468,3 +1468,32 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-siz
 .mobile-nav .nav-item.active{background:#dce7d9;color:#344d3a}.sidebar .nav-item.active,.filter-btn.active,.primary-button,.auth-main-button{background:#405846;color:white}
 .cal-cell.chosen{background:#405846!important;color:white!important}.cal-cell:not(.chosen){background:#e8eee5!important}.shopping-footer{background:#e5e9d8;color:#405846}
 #homePlans .cal-event{background:#e6edf0!important;border-left-color:#7797a7!important}
+
+/* Mobile-first resilient layouts */
+.task-item{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"info status" "check delete";align-items:center;gap:8px 12px;min-width:0}
+.task-item .task-information{grid-area:info;min-width:0;width:100%;overflow-wrap:anywhere;white-space:normal}
+.task-item .task-information strong,.task-item .task-information small{display:block;white-space:normal;overflow-wrap:anywhere;line-height:1.4}
+.task-item .status{grid-area:status;justify-self:end;max-width:100%;white-space:normal;text-align:center}
+.task-item .check-button{grid-area:check;justify-self:start;min-height:44px;padding-inline:14px}
+.task-item .delete-button{grid-area:delete;justify-self:end;min-height:44px;width:auto;padding-inline:10px}
+#sdStatus:empty{display:none}
+.panel,.view,.dashboard-grid,.task-list,.cal-event,.wish-panel,.cal-form,.meal-row,.form-group{min-width:0;max-width:100%}
+.cal-event,.wish-panel,.panel-heading,.house-card,.shopping-item{overflow-wrap:anywhere}
+.cal-form input,.cal-form select,.cal-form textarea,.meal-row input,.form-group input,.form-group select{box-sizing:border-box;min-width:0;max-width:100%;width:100%;font-size:16px!important}
+.cal-form input[type=file]{padding:8px;white-space:normal}
+@media(max-width:700px){
+.dashboard-grid,.form-grid,.house-grid{grid-template-columns:minmax(0,1fr)}
+.panel,.welcome-card{margin-inline:8px;padding:14px}
+.task-item{padding:12px;gap:8px}
+.task-item .task-information strong{font-size:17px}
+.task-item .task-information small{font-size:14px}
+.panel-heading{align-items:flex-start;gap:8px}
+.panel-heading>div{flex:1;min-width:0}
+.cal-event button,.wish-panel .text-button{min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.cal-controls{flex-wrap:wrap}
+.mobile-nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px}
+.mobile-nav .nav-item{min-width:0;width:100%;padding-inline:1px}
+.mobile-nav .nav-item small{font-size:clamp(10px,2.8vw,13px)!important;white-space:nowrap}
+.content{min-width:0}
+}
+@media(max-width:360px){.task-item{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"info info" "status status" "check delete"}.task-item .status{justify-self:start}}
