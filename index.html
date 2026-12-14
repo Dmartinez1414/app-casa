@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#f6f5f0">
   <title>SinDramas | Nuestra vida organizada</title>
  <link rel="stylesheet" href="estilos.css?v=6">
-<style>[hidden]{display:none!important}</style></head>
+<style>[hidden]{display:none!important}</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.svg"><meta name="apple-mobile-web-app-capable" content="yes"></head>
 
 <body>
 
@@ -211,7 +211,7 @@
       </div>
     </div>
 
-    <div class="user-badge">
+    <div class="user-badge"><button type="button" id="sdLogout" class="text-button">Salir</button>
       <span class="avatar">D</span>
       <span class="avatar avatar-marta">M</span>
     </div>
@@ -246,7 +246,7 @@
     </aside>
 
     <!-- CONTENIDO -->
-    <main class="content">
+    <main class="content"><p id="sdStatus" role="status" aria-live="polite"></p>
 
       <!-- INICIO -->
       <section id="inicio" class="view active">
@@ -556,7 +556,7 @@
 
           <div class="shopping-footer">
             <span>💡</span>
-            Los cambios se guardan automáticamente en este navegador.
+            Los cambios se guardan en vuestro hogar compartido.
           </div>
         </div>
 
@@ -613,63 +613,10 @@ function loadData(key, fallback) {
   }
 }
 
-let tasks = loadData(TASK_KEY, [
-  {
-    id: 1,
-    title: "Pedir cita para la revisión del coche",
-    owner: "Dani",
-    date: dateOffset(-2),
-    repeat: "Anual",
-    done: false
-  },
-  {
-    id: 2,
-    title: "Poner una lavadora",
-    owner: "Marta",
-    date: dateOffset(0),
-    repeat: "Semanal",
-    done: false
-  },
-  {
-    id: 3,
-    title: "Limpiar los filtros del aire acondicionado",
-    owner: "Ambos",
-    date: dateOffset(3),
-    repeat: "Trimestral",
-    done: false
-  }
-]);
-
-let shopping = loadData(SHOP_KEY, [
-  {
-    id: 1,
-    name: "Leche",
-    quantity: "2 litros",
-    owner: "Dani",
-    done: false
-  },
-  {
-    id: 2,
-    name: "Detergente",
-    quantity: "1 unidad",
-    owner: "Marta",
-    done: false
-  },
-  {
-    id: 3,
-    name: "Papel higiénico",
-    quantity: "1 paquete",
-    owner: "Ambos",
-    done: false
-  }
-]);
-
+let tasks = [], shopping = [];
 let activeFilter = "all";
 
-function saveData() {
-  localStorage.setItem(TASK_KEY, JSON.stringify(tasks));
-  localStorage.setItem(SHOP_KEY, JSON.stringify(shopping));
-}
+
 
 function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, char => ({
@@ -814,37 +761,16 @@ document.querySelectorAll("[data-filter]").forEach(button => {
   });
 });
 
-document.getElementById("taskForm").addEventListener("submit", event => {
-  event.preventDefault();
-
-  const title = document.getElementById("taskTitle").value.trim();
-  const owner = document.getElementById("taskOwner").value;
-  const date = document.getElementById("taskDate").value;
-  const repeat = document.getElementById("taskRepeat").value;
-
-  if (!title || !date) return;
-
-  tasks.push({
-    id: Date.now(),
-    title,
-    owner,
-    date,
-    repeat,
-    done: false
-  });
-
-  saveData();
-  event.target.reset();
-  document.getElementById("taskDate").value = todayString();
-
-  activeFilter = "all";
-  document.querySelectorAll("[data-filter]").forEach(btn => {
-    btn.classList.toggle("active", btn.dataset.filter === "all");
-  });
-
-  renderAll();
+document.getElementById("taskForm").addEventListener("submit", async event => {
+ event.preventDefault();
+ const title = document.getElementById("taskTitle").value.trim();
+ const due_date = document.getElementById("taskDate").value;
+ const repeat_rule = repeatCodes[document.getElementById("taskRepeat").value];
+ if (!title || !due_date) return;
+ if(await sdWrite("sd_tasks","insert",{title,due_date,repeat_rule,...assignment("taskOwner")})){
+ event.target.reset(); document.getElementById("taskDate").value=todayString();
+ }
 });
-
 /* COMPRA */
 
 function renderShopping() {
@@ -892,70 +818,23 @@ function renderShopping() {
   `).join("");
 }
 
-document.getElementById("shoppingForm").addEventListener("submit", event => {
-  event.preventDefault();
-
-  const name = document.getElementById("productName").value.trim();
-  const quantity = document.getElementById("productQuantity").value.trim();
-  const owner = document.getElementById("productOwner").value;
-
-  if (!name) return;
-
-  shopping.push({
-    id: Date.now(),
-    name,
-    quantity: quantity || "1 unidad",
-    owner,
-    done: false
-  });
-
-  saveData();
-  event.target.reset();
-  document.getElementById("productQuantity").value = "1 unidad";
-
-  renderAll();
+document.getElementById("shoppingForm").addEventListener("submit", async event => {
+ event.preventDefault();
+ const name=document.getElementById("productName").value.trim();
+ const quantity=document.getElementById("productQuantity").value.trim()||"1 unidad";
+ if(name && await sdWrite("sd_shopping_items","insert",{name,quantity,...assignment("productOwner")})) event.target.reset();
 });
-
 /* CLICS EN LISTADOS */
 
-document.addEventListener("click", event => {
-
-  const taskButton = event.target.closest("[data-toggle-task]");
-  const itemButton = event.target.closest("[data-toggle-item]");
-  const deleteTask = event.target.closest("[data-delete-task]");
-  const deleteItem = event.target.closest("[data-delete-item]");
-
-  if (taskButton) {
-    const id = Number(taskButton.dataset.toggleTask);
-    const task = tasks.find(item => item.id === id);
-    if (task) task.done = !task.done;
-    saveData();
-    renderAll();
-  }
-
-  if (itemButton) {
-    const id = Number(itemButton.dataset.toggleItem);
-    const item = shopping.find(product => product.id === id);
-    if (item) item.done = !item.done;
-    saveData();
-    renderAll();
-  }
-
-  if (deleteTask) {
-    const id = Number(deleteTask.dataset.deleteTask);
-    tasks = tasks.filter(task => task.id !== id);
-    saveData();
-    renderAll();
-  }
-
-  if (deleteItem) {
-    const id = Number(deleteItem.dataset.deleteItem);
-    shopping = shopping.filter(item => item.id !== id);
-    saveData();
-    renderAll();
-  }
+document.addEventListener("click", async event => {
+ for(const [attr,table,rows,del] of [["toggle-task","sd_tasks",tasks,false],["toggle-item","sd_shopping_items",shopping,false],["delete-task","sd_tasks",tasks,true],["delete-item","sd_shopping_items",shopping,true]]){
+ const b=event.target.closest("[data-"+attr+"]"); if(!b) continue;
+ const id=b.getAttribute("data-"+attr), row=rows.find(x=>x.id===id);
+ if(!row) return;
+ if(del && !confirm("¿Eliminar este elemento para ambos?")) return;
+ await sdWrite(table,del?"delete":"update",{is_done:!row.done},id); return;
+ }
 });
-
 /* DASHBOARD */
 
 function renderHome() {
@@ -1012,6 +891,8 @@ renderAll();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js?v=1"></script>
-<script src="auth.js?v=2"></script>
+<script src="cloud.js?v=1"></script>
+<script src="auth.js?v=3"></script>
+<script>if("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(console.error);</script>
 </body>
 </html>
