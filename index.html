@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#F7F3ED">
   <title>SinDramas | Nuestra vida organizada</title>
- <link rel="stylesheet" href="estilos.css?v=11">
+ <link rel="stylesheet" href="estilos.css?v=12">
 <style>[hidden]{display:none!important}</style><link rel="manifest" href="manifest.webmanifest?v=3"><link rel="apple-touch-icon" sizes="180x180" href="icon-nordic-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="SinDramas"><style>.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}.cal-cell{min-width:0;min-height:44px;border:0;border-radius:10px;background:#eee5da;color:#594335;padding:4px;cursor:pointer}.cal-cell.chosen{background:#594335;color:white}.cal-cell.outside{opacity:.45}.cal-dots{display:flex;justify-content:center;gap:2px;flex-wrap:wrap}.cal-dots i{width:6px;height:6px;border-radius:50%}.cal-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.cal-controls button,.cal-event button,#calCancel{border:0;background:#eee2d5;color:#594335;border-radius:10px;padding:8px 12px;cursor:pointer}.cal-form,.meal-row{display:grid;gap:10px;margin-top:16px}.cal-form label,.meal-row label{display:grid;gap:4px}.cal-form input,.cal-form select,.cal-form textarea,.meal-row input{width:100%;min-width:0;padding:10px;border:1px solid #d5d9d2;border-radius:10px;font:inherit}.meal-row{padding:12px 0;border-bottom:1px solid #ddd}.cal-event{border-left:4px solid;padding:10px;margin:10px 0;background:#f7f3ed;border-radius:8px}.cal-event button{margin:5px 5px 0 0}#calLegend,#calStatus{font-size:.8rem;margin:10px 0}#mealForm>.primary-button{margin-top:12px}@media(max-width:700px){.mobile-nav .nav-item{min-width:0;flex:1;padding-inline:2px}.mobile-nav .nav-item small{font-size:10px}}</style><style>@media(display-mode:standalone){body{overscroll-behavior-y:none}.mobile-nav{padding-bottom:max(12px,env(safe-area-inset-bottom))}.app{min-height:100dvh}.topbar{padding-top:max(12px,env(safe-area-inset-top))}input,select,textarea{font-size:16px!important}}</style><link rel="icon" type="image/png" sizes="192x192" href="icon-nordic-192.png"><style>.mobile-nav .nav-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:56px}.mobile-nav .nav-line-icon{width:22px;height:22px;flex-shrink:0}.content{padding-bottom:calc(110px + env(safe-area-inset-bottom))}</style><style>.wish-panel{margin-bottom:16px}.wish-panel h3{margin-bottom:12px}.wish-panel .cal-event p{overflow-wrap:anywhere;font-size:15px}.wish-panel .text-button{margin:4px}.wish-panel input[type=checkbox]{width:22px;min-height:22px;margin-right:10px}.mobile-nav .nav-item small{font-size:clamp(10px,2.9vw,13px)!important}#wishStatus{color:#9a4f3e;padding-inline:16px}</style></head>
 
 <body>
@@ -20,7 +20,7 @@
   <section class="auth-card">
 
     <div class="auth-brand">
-      <div class="auth-mark">S</div>
+      <img class="auth-app-icon" src="icon-nordic-180.png" alt="Logo de SinDramas" width="72" height="72">
       <div>
         <h1>SinDramas</h1>
         <p>Vuestro espacio compartido</p>
@@ -366,10 +366,27 @@
           </div>
         </div>
 
-        <div class="panel form-panel">
-          <h3>Crear nueva tarea</h3>
+        
 
-          <form id="taskForm">
+        <div class="owner-filter"><label for="taskOwnerFilter">Ver tareas de</label><select id="taskOwnerFilter"><option value="all">Todas</option><option value="Yo">Mis tareas</option><option value="Ambos">Conjuntas</option><option value="Mi pareja">Mi pareja</option></select></div>
+        <div class="filter-row">
+          <button class="filter-btn active" data-filter="all">Todas</button>
+          <button class="filter-btn" data-filter="overdue">Vencidas</button>
+          <button class="filter-btn" data-filter="today">Hoy</button>
+          <button class="filter-btn" data-filter="week">Próximos 7 días</button>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <div>
+              <h3>Listado de tareas</h3>
+              <p>Marca las tareas cuando estén terminadas.</p>
+            </div>
+          </div>
+          <div id="tasksList" class="task-list"></div>
+        </div>
+
+      <button type="button" class="entry-fab" data-open-entry="taskForm" aria-label="Crear tarea">+</button><dialog class="entry-dialog" id="taskFormDialog" aria-labelledby="taskFormHeading"><div class="entry-dialog-head"><h3 id="taskFormHeading">Crear tarea</h3><button type="button" class="text-button" data-close-entry="taskForm">Cerrar</button></div><p class="entry-error" role="alert"></p><form id="taskForm">
 
             <div class="form-group">
               <label>¿Qué tenemos que hacer?</label>
@@ -414,28 +431,7 @@
               + Crear tarea
             </button>
 
-          </form>
-        </div>
-
-        <div class="owner-filter"><label for="taskOwnerFilter">Ver tareas de</label><select id="taskOwnerFilter"><option value="all">Todas</option><option value="Yo">Mis tareas</option><option value="Ambos">Conjuntas</option><option value="Mi pareja">Mi pareja</option></select></div>
-        <div class="filter-row">
-          <button class="filter-btn active" data-filter="all">Todas</button>
-          <button class="filter-btn" data-filter="overdue">Vencidas</button>
-          <button class="filter-btn" data-filter="today">Hoy</button>
-          <button class="filter-btn" data-filter="week">Próximos 7 días</button>
-        </div>
-
-        <div class="panel">
-          <div class="panel-heading">
-            <div>
-              <h3>Listado de tareas</h3>
-              <p>Marca las tareas cuando estén terminadas.</p>
-            </div>
-          </div>
-          <div id="tasksList" class="task-list"></div>
-        </div>
-
-      </section>
+          </form></dialog></section>
 
 
       <!-- CASA -->
@@ -504,11 +500,26 @@
           </div>
         </div>
 
-        <div class="panel form-panel">
+        
 
-          <h3>Añadir producto</h3>
+        <div class="panel">
+          <div class="panel-heading">
+            <div>
+              <h3>Productos pendientes</h3>
+              <p>Marca cada producto cuando lo hayas comprado.</p>
+            </div>
+            <span class="shopping-total" id="shoppingTotal">0 productos</span>
+          </div>
 
-          <form id="shoppingForm">
+          <div id="shoppingList" class="task-list"></div>
+
+          <div class="shopping-footer">
+            <span></span>
+            Los cambios se guardan en vuestro hogar compartido.
+          </div>
+        </div>
+
+      <button type="button" class="entry-fab" data-open-entry="shoppingForm" aria-label="Añadir producto">+</button><dialog class="entry-dialog" id="shoppingFormDialog" aria-labelledby="shoppingFormHeading"><div class="entry-dialog-head"><h3 id="shoppingFormHeading">Añadir producto</h3><button type="button" class="text-button" data-close-entry="shoppingForm">Cerrar</button></div><p class="entry-error" role="alert"></p><form id="shoppingForm">
 
             <div class="form-group">
               <label>Producto</label>
@@ -542,27 +553,7 @@
               + Añadir producto
             </button>
 
-          </form>
-        </div>
-
-        <div class="panel">
-          <div class="panel-heading">
-            <div>
-              <h3>Productos pendientes</h3>
-              <p>Marca cada producto cuando lo hayas comprado.</p>
-            </div>
-            <span class="shopping-total" id="shoppingTotal">0 productos</span>
-          </div>
-
-          <div id="shoppingList" class="task-list"></div>
-
-          <div class="shopping-footer">
-            <span></span>
-            Los cambios se guardan en vuestro hogar compartido.
-          </div>
-        </div>
-
-      </section>
+          </form></dialog></section>
 
 <section id="deseos" class="view"></section>
 <section id="calendario" class="view"></section>
@@ -776,7 +767,7 @@ document.getElementById("taskForm").addEventListener("submit", async event => {
  const repeat_rule = repeatCodes[document.getElementById("taskRepeat").value];
  if (!title || !due_date) return;
  if(await sdWrite("sd_tasks","insert",{title,due_date,repeat_rule,...assignment("taskOwner")})){
- event.target.reset(); document.getElementById("taskDate").value=todayString();
+ event.target.reset(); document.getElementById("taskDate").value=todayString(); document.getElementById("taskFormDialog").close();
  }
 });
 /* COMPRA */
@@ -830,8 +821,11 @@ document.getElementById("shoppingForm").addEventListener("submit", async event =
  event.preventDefault();
  const name=document.getElementById("productName").value.trim();
  const quantity=document.getElementById("productQuantity").value.trim()||"1 unidad";
- if(name && await sdWrite("sd_shopping_items","insert",{name,quantity,...assignment("productOwner")})) event.target.reset();
+ if(name && await sdWrite("sd_shopping_items","insert",{name,quantity,...assignment("productOwner")})){event.target.reset();document.getElementById("shoppingFormDialog").close();}
 });
+document.querySelectorAll("[data-open-entry]").forEach(b=>b.onclick=()=>{const d=document.getElementById(b.dataset.openEntry+"Dialog");d.querySelector(".entry-error").textContent="";d.showModal()});
+document.querySelectorAll("[data-close-entry]").forEach(b=>b.onclick=()=>document.getElementById(b.dataset.closeEntry+"Dialog").close());
+document.querySelectorAll(".entry-dialog form").forEach(f=>f.addEventListener("submit",()=>{const d=f.closest("dialog");d.querySelector(".entry-error").textContent="";setTimeout(()=>{if(d.open && document.getElementById("sdStatus").textContent)d.querySelector(".entry-error").textContent=document.getElementById("sdStatus").textContent},1000)}));
 /* CLICS EN LISTADOS */
 
 document.addEventListener("click", async event => {
@@ -897,5 +891,5 @@ renderAll();
 <script src="cloud.js?v=2"></script>
 <script src="calendar.js?v=2"></script><script src="auth.js?v=5"></script>
 <script>if("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(console.error);</script>
-<script src="wishes.js?v=3"></script></body>
+<script src="wishes.js?v=4"></script></body>
 </html>
