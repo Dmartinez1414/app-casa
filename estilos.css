@@ -1567,3 +1567,43 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-siz
 .task-period-empty{font-size:14px;color:#71655b;margin:0;padding:4px 0 8px}
 .task-completed{margin-top:8px;border-top:1px solid var(--border);padding-top:12px}
 .task-completed summary{min-height:44px;cursor:pointer;color:#71655b;font-size:15px}
+
+/* Unified mobile interaction and spacing layer */
+:root{--screen-gutter:16px;--mobile-nav-height:76px}
+button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid #526b58;outline-offset:3px}
+button:disabled{opacity:.55;cursor:wait}
+#calStatus:empty,#wishStatus:empty{display:none}
+.cal-event strong,.cal-event p,.task-information,.house-card,.brand>div,.auth-brand>div{min-width:0;overflow-wrap:anywhere}
+.cal-event p{white-space:pre-wrap;line-height:1.5}
+.cal-event button,.text-button,.light-button,.house-card button{min-height:44px}
+.cal-event button{font-size:14px}
+.cal-cell[aria-current=date]:not(.chosen){box-shadow:inset 0 0 0 1px #718775;font-weight:700}
+.cal-grid>span{font-size:13px;color:var(--muted);padding-block:6px}
+#calendario .cal-cell{font-size:15px;aspect-ratio:1;min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:center}
+#calendario .cal-cell.chosen{border-radius:14px}
+.task-item:has(.task-check-circle){grid-template-columns:44px minmax(0,1fr) auto;grid-template-areas:"check info info" ". status delete";gap:4px 8px}
+.task-item:has(.task-check-circle) .status{justify-self:start;max-width:100%}
+.task-item:has(.task-check-circle) .delete-button{font-size:13px;color:#8b5147}
+.wish-panel .cal-form input:not([type=checkbox]),.cal-form textarea,.cal-form select{min-height:44px}
+.entry-dialog{overscroll-behavior:contain}
+@media(max-width:700px){
+.layout{display:block}.sidebar{display:none}
+.content{padding:0 0 calc(var(--mobile-nav-height) + env(safe-area-inset-bottom) + 24px)!important}
+.content>.view{padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right))}
+.content>.view .page-heading{margin:0 0 16px;padding:20px 0 8px;display:block}
+.content>.view .page-heading h2{font-size:clamp(28px,7vw,36px);line-height:1.15;overflow-wrap:anywhere}
+.content>.view .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.content>.view .panel,.content>.view .welcome-card{margin-inline:0;padding:14px;border-radius:18px}
+.welcome-card{min-height:0}
+.topbar{height:auto;min-height:68px;padding:12px max(16px,env(safe-area-inset-right)) 12px max(16px,env(safe-area-inset-left));gap:8px;flex-wrap:wrap}
+.brand h1{font-size:22px}.brand p{font-size:12px}
+.mobile-nav{position:fixed;inset:auto 0 0;z-index:100;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:100%;min-height:var(--mobile-nav-height);padding:6px max(4px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left));border-radius:0;background:var(--surface);border-top:1px solid var(--border)}
+.mobile-nav .nav-item{min-height:56px;padding:4px 0!important;gap:4px}
+.mobile-nav .nav-item small{font-size:clamp(9px,2.7vw,12px)!important}
+.entry-fab{bottom:calc(var(--mobile-nav-height) + env(safe-area-inset-bottom) + 12px)}
+.form-row{flex-direction:column;gap:0}
+input:not([type=checkbox]),select,textarea{font-size:16px!important;max-width:100%}
+#tareas,#compra{padding-bottom:72px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
