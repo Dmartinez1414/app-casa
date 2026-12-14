@@ -1,0 +1,33 @@
+name: SinDramas checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check JavaScript and PWA assets
+        run: |
+          for f in *.js; do node --check "$f" || exit 1; done
+          python3 - <<'PY'
+          import json, pathlib, re, subprocess, tempfile
+          root = pathlib.Path('.')
+          html = (root/'index.html').read_text()
+          for script in re.findall(r'<script\b[^>]*>(.*?)</script>', html, re.S|re.I):
+              if script.strip():
+                  with tempfile.NamedTemporaryFile(suffix='.js', mode='w') as f:
+                      f.write(script); f.flush()
+                      subprocess.run(['node','--check',f.name],check=True)
+          m = json.loads((root/'manifest.webmanifest').read_text())
+          assert m['display'] == 'standalone'
+          for icon in m['icons']:
+              assert (root/icon['src']).is_file(), icon['src']
+          assert (root/'apple-touch-icon.png').is_file()
+          assert 'viewport-fit=cover' in html
+          print('Syntax and PWA assets OK')
+          PY
