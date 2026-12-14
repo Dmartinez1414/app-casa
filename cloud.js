@@ -1,3 +1,4 @@
+let sdLastSnapshot="";
 let sdContext=null, sdTimer=null, sdBusy=false, sdLoading=false;
 const repeatCodes={Ninguna:"none",Diaria:"daily",Semanal:"weekly",Mensual:"monthly",Anual:"yearly"};
 const repeatLabels=Object.fromEntries(Object.entries(repeatCodes).map(([k,v])=>[v,k]));
@@ -13,7 +14,7 @@ async function sdRefresh(){
  if(t.error||s.error)throw t.error||s.error;
  tasks=t.data.map(x=>({id:x.id,title:x.title,owner:sdOwner(x,ctx),date:x.due_date||"9999-12-31",repeat:repeatLabels[x.repeat_rule]||"Ninguna",done:x.is_done}));
  shopping=s.data.map(x=>({id:x.id,name:x.name,quantity:x.quantity,owner:sdOwner(x,ctx),done:x.is_done}));
- renderAll();sdStatus("");
+ const snapshot=JSON.stringify([tasks,shopping]);if(snapshot!==sdLastSnapshot){sdLastSnapshot=snapshot;renderAll()}sdStatus("");
  await sdHomePlans(ctx);
  }catch(e){if(ctx===sdContext)sdStatus("Sin conexión o error de sincronización. Se reintentará.");}
  finally{sdLoading=false;}
@@ -31,7 +32,7 @@ async function sdWrite(table,action,data,id){
  await sdRefresh();return true;
  }catch(e){sdStatus("No se ha guardado: "+e.message);return false;}finally{sdBusy=false;}
 }
-window.sdDisconnect=()=>{clearInterval(sdTimer);sdContext=null;tasks=[];shopping=[];renderAll();document.getElementById("homePlans").textContent="Cargando agenda…";sdStatus("");};
+window.sdDisconnect=()=>{clearInterval(sdTimer);sdContext=null;sdLastSnapshot="";document.querySelectorAll("dialog[open]").forEach(d=>d.close());tasks=[];shopping=[];renderAll();document.getElementById("homePlans").textContent="Cargando agenda…";sdStatus("");};
 window.sdConnect=async(sb,session,household)=>{
  window.sdDisconnect();
  const ctx={sb,user:session.user.id,home:household.id};sdContext=ctx;
