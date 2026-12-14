@@ -1607,3 +1607,23 @@ input:not([type=checkbox]),select,textarea{font-size:16px!important;max-width:10
 #tareas,#compra{padding-bottom:72px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Calendar: read-only daily overview and native modal editor */
+.cal-day-panel>h3{text-transform:capitalize;margin:0 0 16px}
+.cal-day-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.cal-day-heading h4,.cal-day-menu h4{font-size:16px;margin:0;color:var(--primary-dark)}
+#calAdd{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:auto;height:auto;min-height:44px;padding:8px 12px;border-radius:12px;background:var(--primary-dark);color:white;font-size:14px;white-space:nowrap}
+#calAdd svg{width:18px;height:18px;flex:none}
+.cal-day-menu{border-top:1px solid var(--border);margin-top:20px;padding-top:16px}
+#calDayMenu{display:grid;gap:10px;margin-top:12px}
+#calDayMenu>div{display:grid;grid-template-columns:70px minmax(0,1fr);gap:10px;font-size:15px;overflow-wrap:anywhere}
+#calDayMenu strong{color:var(--muted)}
+#calDialog{box-sizing:border-box;width:min(480px,calc(100% - 32px));max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;border:1px solid var(--border);border-radius:22px;padding:20px;background:var(--surface);color:var(--text);margin:auto}
+#calDialog:not([open]){display:none!important}
+#calDialog::backdrop{background:rgba(30,40,34,.45)}
+#calDialog .cal-form{margin:0;display:grid;gap:12px}
+#calDialog input,#calDialog select,#calDialog textarea{min-height:44px;font-size:16px!important;width:100%;box-sizing:border-box}
+#calDialog button{min-height:44px}
+#calFormError:empty{display:none}
+#calFormError{color:#9a4f3e;font-size:14px}
+@media(max-width:700px){#calDialog{margin:auto auto max(12px,env(safe-area-inset-bottom));max-height:calc(100dvh - 24px);padding:18px}}
