@@ -1,22 +1,827 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>App Casa</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f5f0">
+  <title>SinDramas | Nuestra vida organizada</title>
   <link rel="stylesheet" href="estilos.css">
 </head>
+
 <body>
-  <h1>🏡 Nuestra casa</h1>
 
-  <div class="tarjeta">
-    <h2>✅ Tareas</h2>
-    <p>Aquí veremos lo que toca hoy.</p>
+<div class="app">
+
+  <!-- CABECERA -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">S</div>
+      <div>
+        <h1>SinDramas</h1>
+        <p>La vida en orden, juntos.</p>
+      </div>
+    </div>
+
+    <div class="user-badge">
+      <span class="avatar">D</span>
+      <span class="avatar avatar-marta">M</span>
+    </div>
+  </header>
+
+  <div class="layout">
+
+    <!-- MENU LATERAL -->
+    <aside class="sidebar">
+      <p class="menu-label">MENÚ PRINCIPAL</p>
+
+      <button class="nav-item active" data-section="inicio">
+        <span>🏠</span> Inicio
+      </button>
+
+      <button class="nav-item" data-section="tareas">
+        <span>✅</span> Tareas
+      </button>
+
+      <button class="nav-item" data-section="casa">
+        <span>🪴</span> Nuestra casa
+      </button>
+
+      <button class="nav-item" data-section="compra">
+        <span>🛒</span> Lista de compra
+      </button>
+
+      <div class="sidebar-note">
+        <span>💛</span>
+        <p>Un equipo, una casa y cero dramas.</p>
+      </div>
+    </aside>
+
+    <!-- CONTENIDO -->
+    <main class="content">
+
+      <!-- INICIO -->
+      <section id="inicio" class="view active">
+
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">VUESTRO ESPACIO</p>
+            <h2>¡Hola, equipo! 👋</h2>
+            <p>Esto es lo que tenemos entre manos.</p>
+          </div>
+          <div class="date-label" id="currentDate"></div>
+        </div>
+
+        <div class="welcome-card">
+          <div>
+            <span class="welcome-tag">SIN DRAMAS, POR FAVOR</span>
+            <h2>Organizarnos mejor<br>también es cuidarnos.</h2>
+            <p>Un pequeño paso cada día.</p>
+            <button class="light-button" data-go="tareas">
+              Ver mis tareas →
+            </button>
+          </div>
+          <div class="welcome-emoji">🏡</div>
+        </div>
+
+        <div class="stats-grid">
+
+          <div class="stat-card pink">
+            <span>🔴</span>
+            <p>Tareas vencidas</p>
+            <h3 id="overdueCount">0</h3>
+          </div>
+
+          <div class="stat-card blue">
+            <span>📅</span>
+            <p>Para hoy</p>
+            <h3 id="todayCount">0</h3>
+          </div>
+
+          <div class="stat-card green">
+            <span>🛍️</span>
+            <p>Compra pendiente</p>
+            <h3 id="shoppingCount">0</h3>
+          </div>
+
+          <div class="stat-card yellow">
+            <span>✨</span>
+            <p>Tareas completadas</p>
+            <h3 id="completedCount">0</h3>
+          </div>
+
+        </div>
+
+        <div class="dashboard-grid">
+
+          <div class="panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Próximas tareas</h3>
+                <p>Lo que tenemos pendiente</p>
+              </div>
+              <button class="text-button" data-go="tareas">Ver todas →</button>
+            </div>
+
+            <div id="homeTasks" class="task-list"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Accesos rápidos</h3>
+                <p>¿Qué necesitamos hacer?</p>
+              </div>
+            </div>
+
+            <button class="quick-action" data-go="tareas">
+              <span class="quick-icon purple">✅</span>
+              <span>
+                <strong>Nueva tarea</strong>
+                <small>Añadir algo pendiente</small>
+              </span>
+              <b>→</b>
+            </button>
+
+            <button class="quick-action" data-go="compra">
+              <span class="quick-icon orange">🛒</span>
+              <span>
+                <strong>Añadir a la compra</strong>
+                <small>Que no se nos olvide nada</small>
+              </span>
+              <b>→</b>
+            </button>
+
+            <button class="quick-action" data-go="casa">
+              <span class="quick-icon green-bg">🏡</span>
+              <span>
+                <strong>Consultar nuestra casa</strong>
+                <small>Inventario y mantenimiento</small>
+              </span>
+              <b>→</b>
+            </button>
+          </div>
+
+        </div>
+      </section>
+
+
+      <!-- TAREAS -->
+      <section id="tareas" class="view">
+
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">ORGANIZACIÓN</p>
+            <h2>Nuestras tareas ✅</h2>
+            <p>Todo organizado para que no se nos escape nada.</p>
+          </div>
+        </div>
+
+        <div class="panel form-panel">
+          <h3>Crear nueva tarea</h3>
+
+          <form id="taskForm">
+
+            <div class="form-group">
+              <label>¿Qué tenemos que hacer?</label>
+              <input
+                id="taskTitle"
+                type="text"
+                placeholder="Ej. Limpiar los filtros del aire"
+                required
+              >
+            </div>
+
+            <div class="form-row">
+
+              <div class="form-group">
+                <label>Responsable</label>
+                <select id="taskOwner">
+                  <option value="Dani">Dani</option>
+                  <option value="Marta">Marta</option>
+                  <option value="Ambos">Ambos</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Fecha límite</label>
+                <input id="taskDate" type="date" required>
+              </div>
+
+            </div>
+
+            <div class="form-group">
+              <label>Repetición</label>
+              <select id="taskRepeat">
+                <option value="Ninguna">Sin repetición</option>
+                <option value="Diaria">Diaria</option>
+                <option value="Semanal">Semanal</option>
+                <option value="Mensual">Mensual</option>
+                <option value="Anual">Anual</option>
+              </select>
+            </div>
+
+            <button class="primary-button" type="submit">
+              + Crear tarea
+            </button>
+
+          </form>
+        </div>
+
+        <div class="filter-row">
+          <button class="filter-btn active" data-filter="all">Todas</button>
+          <button class="filter-btn" data-filter="overdue">Vencidas</button>
+          <button class="filter-btn" data-filter="today">Hoy</button>
+          <button class="filter-btn" data-filter="week">Próximos 7 días</button>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <div>
+              <h3>Listado de tareas</h3>
+              <p>Marca las tareas cuando estén terminadas.</p>
+            </div>
+          </div>
+          <div id="tasksList" class="task-list"></div>
+        </div>
+
+      </section>
+
+
+      <!-- CASA -->
+      <section id="casa" class="view">
+
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">NUESTRO HOGAR</p>
+            <h2>Nuestra casa 🏡</h2>
+            <p>Todo lo que necesitamos para cuidar de nuestro hogar.</p>
+          </div>
+        </div>
+
+        <div class="house-grid">
+
+          <div class="house-card house-green">
+            <div class="house-emoji">🔧</div>
+            <h3>Mantenimiento</h3>
+            <p>Revisiones, reparaciones y tareas periódicas.</p>
+            <span>Próximamente</span>
+          </div>
+
+          <div class="house-card house-blue">
+            <div class="house-emoji">🛋️</div>
+            <h3>Inventario</h3>
+            <p>Electrodomésticos, muebles, garantías y manuales.</p>
+            <span>Próximamente</span>
+          </div>
+
+          <div class="house-card house-yellow">
+            <div class="house-emoji">📞</div>
+            <h3>Contactos</h3>
+            <p>Fontaneros, electricistas, seguros y comunidad.</p>
+            <span>Próximamente</span>
+          </div>
+
+          <div class="house-card house-pink">
+            <div class="house-emoji">🛒</div>
+            <h3>Compras para casa</h3>
+            <p>Mobiliario, decoración y equipamiento pendiente.</p>
+            <button data-go="compra">Ir a la compra →</button>
+          </div>
+
+        </div>
+
+        <div class="coming-soon">
+          <span>💡</span>
+          <div>
+            <strong>Una casa bien organizada</strong>
+            <p>En la siguiente versión podremos guardar facturas,
+            garantías, fotografías y fechas de mantenimiento.</p>
+          </div>
+        </div>
+
+      </section>
+
+
+      <!-- COMPRA -->
+      <section id="compra" class="view">
+
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">LISTA COMPARTIDA</p>
+            <h2>La compra 🛒</h2>
+            <p>Añadimos lo que falta y nos repartimos las tareas.</p>
+          </div>
+        </div>
+
+        <div class="panel form-panel">
+
+          <h3>Añadir producto</h3>
+
+          <form id="shoppingForm">
+
+            <div class="form-group">
+              <label>Producto</label>
+              <input
+                id="productName"
+                type="text"
+                placeholder="Ej. Leche, huevos, detergente..."
+                required
+              >
+            </div>
+
+            <div class="form-row">
+
+              <div class="form-group">
+                <label>Cantidad</label>
+                <input id="productQuantity" type="text" value="1 unidad">
+              </div>
+
+              <div class="form-group">
+                <label>¿Quién lo compra?</label>
+                <select id="productOwner">
+                  <option value="Dani">Dani</option>
+                  <option value="Marta">Marta</option>
+                  <option value="Ambos">Ambos</option>
+                </select>
+              </div>
+
+            </div>
+
+            <button class="primary-button" type="submit">
+              + Añadir producto
+            </button>
+
+          </form>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <div>
+              <h3>Productos pendientes</h3>
+              <p>Marca cada producto cuando lo hayas comprado.</p>
+            </div>
+            <span class="shopping-total" id="shoppingTotal">0 productos</span>
+          </div>
+
+          <div id="shoppingList" class="task-list"></div>
+
+          <div class="shopping-footer">
+            <span>💡</span>
+            Los cambios se guardan automáticamente en este navegador.
+          </div>
+        </div>
+
+      </section>
+
+    </main>
   </div>
 
-  <div class="tarjeta">
-    <h2>🛒 Lista de la compra</h2>
-    <p>Aquí veremos lo que falta.</p>
-  </div>
+  <!-- MENU INFERIOR PARA MOVILES -->
+  <nav class="mobile-nav">
+    <button class="nav-item active" data-section="inicio">
+      <span>🏠</span><small>Inicio</small>
+    </button>
+    <button class="nav-item" data-section="tareas">
+      <span>✅</span><small>Tareas</small>
+    </button>
+    <button class="nav-item" data-section="casa">
+      <span>🪴</span><small>Casa</small>
+    </button>
+    <button class="nav-item" data-section="compra">
+      <span>🛒</span><small>Compra</small>
+    </button>
+  </nav>
+
+</div>
+
+<script>
+/* ==================================
+   SINDRAMAS - FUNCIONAMIENTO
+================================== */
+
+const TASK_KEY = "sindramas_tasks";
+const SHOP_KEY = "sindramas_shopping";
+
+function dateOffset(days) {
+  const d = new Date();
+  d.setDate(d.getDate() + days);
+  return localDateString(d);
+}
+
+function localDateString(d) {
+  const year = d.getFullYear();
+  const month = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+function loadData(key, fallback) {
+  try {
+    const saved = localStorage.getItem(key);
+    return saved ? JSON.parse(saved) : fallback;
+  } catch (error) {
+    return fallback;
+  }
+}
+
+let tasks = loadData(TASK_KEY, [
+  {
+    id: 1,
+    title: "Pedir cita para la revisión del coche",
+    owner: "Dani",
+    date: dateOffset(-2),
+    repeat: "Anual",
+    done: false
+  },
+  {
+    id: 2,
+    title: "Poner una lavadora",
+    owner: "Marta",
+    date: dateOffset(0),
+    repeat: "Semanal",
+    done: false
+  },
+  {
+    id: 3,
+    title: "Limpiar los filtros del aire acondicionado",
+    owner: "Ambos",
+    date: dateOffset(3),
+    repeat: "Trimestral",
+    done: false
+  }
+]);
+
+let shopping = loadData(SHOP_KEY, [
+  {
+    id: 1,
+    name: "Leche",
+    quantity: "2 litros",
+    owner: "Dani",
+    done: false
+  },
+  {
+    id: 2,
+    name: "Detergente",
+    quantity: "1 unidad",
+    owner: "Marta",
+    done: false
+  },
+  {
+    id: 3,
+    name: "Papel higiénico",
+    quantity: "1 paquete",
+    owner: "Ambos",
+    done: false
+  }
+]);
+
+let activeFilter = "all";
+
+function saveData() {
+  localStorage.setItem(TASK_KEY, JSON.stringify(tasks));
+  localStorage.setItem(SHOP_KEY, JSON.stringify(shopping));
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
+}
+
+function todayString() {
+  return dateOffset(0);
+}
+
+function taskStatus(task) {
+  if (task.done) return "done";
+
+  const today = todayString();
+  const limit = dateOffset(7);
+
+  if (task.date < today) return "overdue";
+  if (task.date === today) return "today";
+  if (task.date <= limit) return "week";
+
+  return "later";
+}
+
+function statusLabel(status) {
+  const labels = {
+    overdue: "Vencida",
+    today: "Hoy",
+    week: "Próximamente",
+    later: "Más adelante",
+    done: "Completada"
+  };
+  return labels[status];
+}
+
+function dateLabel(date) {
+  const d = new Date(date + "T12:00:00");
+  return d.toLocaleDateString("es-ES", {
+    day: "numeric",
+    month: "short"
+  });
+}
+
+/* NAVEGACION */
+
+function showSection(section) {
+  document.querySelectorAll(".view").forEach(view => {
+    view.classList.toggle("active", view.id === section);
+  });
+
+  document.querySelectorAll(".nav-item").forEach(button => {
+    button.classList.toggle(
+      "active",
+      button.dataset.section === section
+    );
+  });
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+document.querySelectorAll("[data-section]").forEach(button => {
+  button.addEventListener("click", () => {
+    showSection(button.dataset.section);
+  });
+});
+
+document.querySelectorAll("[data-go]").forEach(button => {
+  button.addEventListener("click", () => {
+    showSection(button.dataset.go);
+  });
+});
+
+/* TAREAS */
+
+function taskHTML(task) {
+  const status = taskStatus(task);
+
+  return `
+    <div class="task-item ${task.done ? "is-done" : ""}">
+      <button class="check-button"
+        data-toggle-task="${task.id}"
+        aria-label="Cambiar estado">
+        ${task.done ? "✓" : ""}
+      </button>
+
+      <div class="task-information">
+        <strong>${escapeHTML(task.title)}</strong>
+        <small>${escapeHTML(task.owner)} · ${dateLabel(task.date)}
+          · ${escapeHTML(task.repeat)}</small>
+      </div>
+
+      <span class="status ${status}">
+        ${statusLabel(status)}
+      </span>
+
+      <button class="delete-button"
+        data-delete-task="${task.id}"
+        aria-label="Eliminar tarea">×</button>
+    </div>
+  `;
+}
+
+function renderTasks() {
+  const list = document.getElementById("tasksList");
+
+  const filtered = tasks.filter(task => {
+    if (activeFilter === "all") return true;
+    return taskStatus(task) === activeFilter;
+  });
+
+  if (filtered.length === 0) {
+    list.innerHTML = `
+      <div class="empty-state">
+        <span>🎉</span>
+        <strong>¡Todo al día!</strong>
+        <p>No hay tareas en este apartado.</p>
+      </div>
+    `;
+  } else {
+    list.innerHTML = filtered
+      .sort((a, b) => a.date.localeCompare(b.date))
+      .map(taskHTML)
+      .join("");
+  }
+
+  renderHome();
+}
+
+document.querySelectorAll("[data-filter]").forEach(button => {
+  button.addEventListener("click", () => {
+    activeFilter = button.dataset.filter;
+
+    document.querySelectorAll("[data-filter]").forEach(btn => {
+      btn.classList.toggle("active", btn === button);
+    });
+
+    renderTasks();
+  });
+});
+
+document.getElementById("taskForm").addEventListener("submit", event => {
+  event.preventDefault();
+
+  const title = document.getElementById("taskTitle").value.trim();
+  const owner = document.getElementById("taskOwner").value;
+  const date = document.getElementById("taskDate").value;
+  const repeat = document.getElementById("taskRepeat").value;
+
+  if (!title || !date) return;
+
+  tasks.push({
+    id: Date.now(),
+    title,
+    owner,
+    date,
+    repeat,
+    done: false
+  });
+
+  saveData();
+  event.target.reset();
+  document.getElementById("taskDate").value = todayString();
+
+  activeFilter = "all";
+  document.querySelectorAll("[data-filter]").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.filter === "all");
+  });
+
+  renderAll();
+});
+
+/* COMPRA */
+
+function renderShopping() {
+  const list = document.getElementById("shoppingList");
+  const pending = shopping.filter(item => !item.done);
+  const completed = shopping.filter(item => item.done);
+
+  document.getElementById("shoppingTotal").textContent =
+    pending.length + " pendientes";
+
+  const items = [...pending, ...completed];
+
+  if (items.length === 0) {
+    list.innerHTML = `
+      <div class="empty-state">
+        <span>🛒</span>
+        <strong>¡Lista vacía!</strong>
+        <p>Añade lo que necesitéis comprar.</p>
+      </div>
+    `;
+    return;
+  }
+
+  list.innerHTML = items.map(item => `
+    <div class="task-item ${item.done ? "is-done" : ""}">
+      <button class="check-button"
+        data-toggle-item="${item.id}"
+        aria-label="Marcar producto">
+        ${item.done ? "✓" : ""}
+      </button>
+
+      <div class="task-information">
+        <strong>${escapeHTML(item.name)}</strong>
+        <small>${escapeHTML(item.quantity)} · ${escapeHTML(item.owner)}</small>
+      </div>
+
+      <span class="status ${item.done ? "done" : "today"}">
+        ${item.done ? "Comprado" : "Pendiente"}
+      </span>
+
+      <button class="delete-button"
+        data-delete-item="${item.id}"
+        aria-label="Eliminar producto">×</button>
+    </div>
+  `).join("");
+}
+
+document.getElementById("shoppingForm").addEventListener("submit", event => {
+  event.preventDefault();
+
+  const name = document.getElementById("productName").value.trim();
+  const quantity = document.getElementById("productQuantity").value.trim();
+  const owner = document.getElementById("productOwner").value;
+
+  if (!name) return;
+
+  shopping.push({
+    id: Date.now(),
+    name,
+    quantity: quantity || "1 unidad",
+    owner,
+    done: false
+  });
+
+  saveData();
+  event.target.reset();
+  document.getElementById("productQuantity").value = "1 unidad";
+
+  renderAll();
+});
+
+/* CLICS EN LISTADOS */
+
+document.addEventListener("click", event => {
+
+  const taskButton = event.target.closest("[data-toggle-task]");
+  const itemButton = event.target.closest("[data-toggle-item]");
+  const deleteTask = event.target.closest("[data-delete-task]");
+  const deleteItem = event.target.closest("[data-delete-item]");
+
+  if (taskButton) {
+    const id = Number(taskButton.dataset.toggleTask);
+    const task = tasks.find(item => item.id === id);
+    if (task) task.done = !task.done;
+    saveData();
+    renderAll();
+  }
+
+  if (itemButton) {
+    const id = Number(itemButton.dataset.toggleItem);
+    const item = shopping.find(product => product.id === id);
+    if (item) item.done = !item.done;
+    saveData();
+    renderAll();
+  }
+
+  if (deleteTask) {
+    const id = Number(deleteTask.dataset.deleteTask);
+    tasks = tasks.filter(task => task.id !== id);
+    saveData();
+    renderAll();
+  }
+
+  if (deleteItem) {
+    const id = Number(deleteItem.dataset.deleteItem);
+    shopping = shopping.filter(item => item.id !== id);
+    saveData();
+    renderAll();
+  }
+});
+
+/* DASHBOARD */
+
+function renderHome() {
+  const overdue = tasks.filter(task => taskStatus(task) === "overdue");
+  const today = tasks.filter(task => taskStatus(task) === "today");
+  const pendingShopping = shopping.filter(item => !item.done);
+  const completed = tasks.filter(task => task.done);
+
+  document.getElementById("overdueCount").textContent = overdue.length;
+  document.getElementById("todayCount").textContent = today.length;
+  document.getElementById("shoppingCount").textContent = pendingShopping.length;
+  document.getElementById("completedCount").textContent = completed.length;
+
+  const preview = document.getElementById("homeTasks");
+
+  const pendingTasks = tasks
+    .filter(task => !task.done)
+    .sort((a, b) => a.date.localeCompare(b.date))
+    .slice(0, 4);
+
+  if (pendingTasks.length === 0) {
+    preview.innerHTML = `
+      <div class="empty-state">
+        <span>🎉</span>
+        <strong>No tenéis tareas pendientes.</strong>
+      </div>
+    `;
+  } else {
+    preview.innerHTML = pendingTasks.map(taskHTML).join("");
+  }
+}
+
+function renderAll() {
+  renderTasks();
+  renderShopping();
+  renderHome();
+}
+
+/* FECHA Y ARRANQUE */
+
+const now = new Date();
+
+document.getElementById("currentDate").textContent =
+  now.toLocaleDateString("es-ES", {
+    weekday: "long",
+    day: "numeric",
+    month: "long"
+  });
+
+document.getElementById("taskDate").value = todayString();
+
+renderAll();
+
+</script>
+
 </body>
 </html>
