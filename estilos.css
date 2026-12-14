@@ -1497,3 +1497,22 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-siz
 .content{min-width:0}
 }
 @media(max-width:360px){.task-item{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"info info" "status status" "check delete"}.task-item .status{justify-self:start}}
+
+/* Consistent screen gutters and short-term dashboard */
+:root{--screen-gutter:16px}
+.home-task-group{display:grid;gap:8px;min-width:0;margin-block:12px}
+.home-task-heading{font-size:15px;font-weight:700;color:#405846;display:flex;align-items:center;gap:8px;margin:0}
+.home-task-heading.overdue{color:#9a4f3e}
+.home-task-heading span{font-size:12px;background:var(--primary-soft);border-radius:20px;padding:2px 8px}
+.home-task-heading.overdue span{background:#f4dfd5}
+#wishBody{display:grid;gap:12px;min-width:0}
+#wishBody>.text-button{justify-self:start;min-height:44px;padding:10px 14px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--primary-dark)}
+#wishBody>.wish-panel{margin:0}
+@media(max-width:700px){
+.content>.view{box-sizing:border-box;padding-inline:max(var(--screen-gutter),env(safe-area-inset-left)) max(var(--screen-gutter),env(safe-area-inset-right));min-width:0}
+.content>.view .page-heading,.content>.view .stats-grid{padding-inline:0}
+.content>.view .panel,.content>.view .welcome-card{margin-inline:0}
+.content>.view .dashboard-grid,.content>.view .house-grid{padding-inline:0;margin-inline:0}
+.content>.view .text-button{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+#wishBody>.cal-event{margin-inline:0}
+}
