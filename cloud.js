@@ -12,7 +12,7 @@ async function sdRefresh(){
  const [t,s]=await Promise.all(["sd_tasks","sd_shopping_items"].map(table=>ctx.sb.from(table).select("*").eq("household_id",ctx.home).order("created_at")));
  if(ctx!==sdContext)return;
  if(t.error||s.error)throw t.error||s.error;
- tasks=t.data.map(x=>({id:x.id,title:x.title,owner:sdOwner(x,ctx),assignedId:x.assigned_to_user_id,date:x.due_date||"9999-12-31",repeat:repeatLabels[x.repeat_rule]||"Ninguna",done:x.is_done}));
+ tasks=t.data.map(x=>({id:x.id,title:x.title,owner:sdOwner(x,ctx),assignedId:x.assigned_to_user_id,category:x.category,date:x.due_date||"9999-12-31",repeat:repeatLabels[x.repeat_rule]||"Ninguna",done:x.is_done}));
  shopping=s.data.map(x=>({id:x.id,name:x.name,quantity:x.quantity,owner:sdOwner(x,ctx),done:x.is_done}));
  const snapshot=JSON.stringify([tasks,shopping]);if(snapshot!==sdLastSnapshot){sdLastSnapshot=snapshot;renderAll()}sdStatus("");
  await sdHomePlans(ctx);
@@ -47,8 +47,8 @@ window.sdConnect=async(sb,session,household)=>{
  if(ctx!==sdContext)return;
  if(error)throw error;
  for(const id of ["taskOwner","productOwner"]){
- const el=document.getElementById(id);el.replaceChildren(new Option("Ambos","Ambos"),new Option("Yo",ctx.user));
- for(const m of data)if(m.user_id!==ctx.user)el.add(new Option("Mi pareja",m.user_id));
+ const el=document.getElementById(id);el.replaceChildren(new Option("Ambos","Ambos"),new Option(id==="taskOwner"?(isDani?"Dani":"Marta"):"Yo",ctx.user));
+ for(const m of data)if(m.user_id!==ctx.user)el.add(new Option(id==="taskOwner"?(isDani?"Marta":"Dani"):"Mi pareja",m.user_id));
  }
  document.getElementById("sdLogout").onclick=async()=>{const {error}=await sb.auth.signOut({scope:"local"});if(error)sdStatus(error.message);};
  await sdRefresh();if(ctx===sdContext)sdTimer=setInterval(sdRefresh,5000);
