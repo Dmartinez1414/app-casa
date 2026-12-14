@@ -1,0 +1,48 @@
+let sdContext=null, sdTimer=null, sdBusy=false, sdLoading=false;
+const repeatCodes={Ninguna:"none",Diaria:"daily",Semanal:"weekly",Mensual:"monthly",Anual:"yearly"};
+const repeatLabels=Object.fromEntries(Object.entries(repeatCodes).map(([k,v])=>[v,k]));
+function sdStatus(msg){document.getElementById("sdStatus").textContent=msg;}
+function assignment(id){const v=document.getElementById(id).value;return {assignment_type:v==="Ambos"?"shared":"individual",assigned_to_user_id:v==="Ambos"?null:v};}
+function sdOwner(row,ctx){return row.assigned_to_user_id ? (row.assigned_to_user_id===ctx.user?"Yo":"Mi pareja"):"Ambos";}
+async function sdRefresh(){
+ const ctx=sdContext;if(!ctx||sdLoading)return;
+ sdLoading=true;
+ try{
+ const [t,s]=await Promise.all(["sd_tasks","sd_shopping_items"].map(table=>ctx.sb.from(table).select("*").eq("household_id",ctx.home).order("created_at")));
+ if(ctx!==sdContext)return;
+ if(t.error||s.error)throw t.error||s.error;
+ tasks=t.data.map(x=>({id:x.id,title:x.title,owner:sdOwner(x,ctx),date:x.due_date||"9999-12-31",repeat:repeatLabels[x.repeat_rule]||"Ninguna",done:x.is_done}));
+ shopping=s.data.map(x=>({id:x.id,name:x.name,quantity:x.quantity,owner:sdOwner(x,ctx),done:x.is_done}));
+ renderAll();sdStatus("✓ Sincronizado");
+ }catch(e){if(ctx===sdContext)sdStatus("Sin conexión o error de sincronización. Se reintentará.");}
+ finally{sdLoading=false;}
+}
+async function sdWrite(table,action,data,id){
+ const ctx=sdContext;if(!ctx||sdBusy){sdStatus("Espera a que termine la sincronización.");return false;}
+ sdBusy=true;
+ try{
+ let q=ctx.sb.from(table);
+ if(action==="insert")q=q.insert({...data,household_id:ctx.home,created_by:ctx.user});
+ else if(action==="update")q=q.update(data).eq("id",id).eq("household_id",ctx.home);
+ else q=q.delete().eq("id",id).eq("household_id",ctx.home);
+ const res=await q.select("id");if(res.error)throw res.error;
+ if(!res.data.length)throw Error("No se ha modificado el elemento");
+ await sdRefresh();return true;
+ }catch(e){sdStatus("No se ha guardado: "+e.message);return false;}finally{sdBusy=false;}
+}
+window.sdDisconnect=()=>{clearInterval(sdTimer);sdContext=null;tasks=[];shopping=[];renderAll();};
+window.sdConnect=async(sb,session,household)=>{
+ window.sdDisconnect();
+ const ctx={sb,user:session.user.id,home:household.id};sdContext=ctx;
+ const {data,error}=await sb.from("sd_household_members").select("user_id").eq("household_id",ctx.home);
+ if(ctx!==sdContext)return;
+ if(error)throw error;
+ for(const id of ["taskOwner","productOwner"]){
+ const el=document.getElementById(id);el.replaceChildren(new Option("Ambos","Ambos"),new Option("Yo",ctx.user));
+ for(const m of data)if(m.user_id!==ctx.user)el.add(new Option("Mi pareja",m.user_id));
+ }
+ document.getElementById("sdLogout").onclick=async()=>{const {error}=await sb.auth.signOut({scope:"local"});if(error)sdStatus(error.message);};
+ await sdRefresh();if(ctx===sdContext)sdTimer=setInterval(sdRefresh,5000);
+};
+window.addEventListener("focus",sdRefresh);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)sdRefresh();});
