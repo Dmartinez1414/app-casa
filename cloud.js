@@ -13,7 +13,8 @@ async function sdRefresh(){
  if(t.error||s.error)throw t.error||s.error;
  tasks=t.data.map(x=>({id:x.id,title:x.title,owner:sdOwner(x,ctx),date:x.due_date||"9999-12-31",repeat:repeatLabels[x.repeat_rule]||"Ninguna",done:x.is_done}));
  shopping=s.data.map(x=>({id:x.id,name:x.name,quantity:x.quantity,owner:sdOwner(x,ctx),done:x.is_done}));
- renderAll();sdStatus("✓ Sincronizado");
+ renderAll();sdStatus("");
+ await sdHomePlans(ctx);
  }catch(e){if(ctx===sdContext)sdStatus("Sin conexión o error de sincronización. Se reintentará.");}
  finally{sdLoading=false;}
 }
@@ -30,7 +31,7 @@ async function sdWrite(table,action,data,id){
  await sdRefresh();return true;
  }catch(e){sdStatus("No se ha guardado: "+e.message);return false;}finally{sdBusy=false;}
 }
-window.sdDisconnect=()=>{clearInterval(sdTimer);sdContext=null;tasks=[];shopping=[];renderAll();};
+window.sdDisconnect=()=>{clearInterval(sdTimer);sdContext=null;tasks=[];shopping=[];renderAll();document.getElementById("homePlans").textContent="Cargando agenda…";sdStatus("");};
 window.sdConnect=async(sb,session,household)=>{
  window.sdDisconnect();
  const ctx={sb,user:session.user.id,home:household.id};sdContext=ctx;
@@ -46,3 +47,15 @@ window.sdConnect=async(sb,session,household)=>{
 };
 window.addEventListener("focus",sdRefresh);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)sdRefresh();});
+
+async function sdHomePlans(ctx){
+ const el=document.getElementById("homePlans");
+ const start=todayString(), endDate=new Date();endDate.setDate(endDate.getDate()+6);
+ try{
+ const {data,error}=await ctx.sb.from("sd_calendar_events").select("day,title,event_time,participant,category").eq("household_id",ctx.home).gte("day",start).lte("day",localDateString(endDate)).order("day").order("event_time",{nullsFirst:true});
+ if(ctx!==sdContext)return;if(error)throw error;
+ el.replaceChildren();
+ if(!data.length){el.textContent="No tenéis planes previstos para los próximos 7 días.";return;}
+ for(const ev of data){const row=document.createElement("div");row.className="cal-event";row.style.borderLeftColor="#b49b85";const title=document.createElement("strong");title.textContent=ev.title;const detail=document.createElement("p");detail.style.fontSize="14px";detail.textContent=[ev.day===start?"Hoy":new Date(ev.day+"T12:00:00").toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"short"}),ev.event_time?.slice(0,5),ev.participant,ev.category].filter(Boolean).join(" · ");row.append(title,detail);el.append(row);}
+ }catch(e){if(ctx===sdContext)el.textContent="No se ha podido actualizar la agenda. Se reintentará.";}
+}
