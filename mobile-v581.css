@@ -31,7 +31,7 @@ html[data-sd-interface="pop"] #appContent .v45-bento :is(.stat-card,.v45-new) :i
  #appContent .mobile-nav .nav-item{padding-inline:1px!important}
  #appContent .topbar{gap:8px}
  #appContent .topbar .brand{min-width:0}
- #appContent .topbar .user-badge{gap:6px;max-width:55%}
+ #appContent .topbar .user-badge{gap:12px;max-width:55%}
  #appContent .topbar .user-badge span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
  #appContent .content>.view .panel{padding:16px}
  #appContent .content>.view .page-heading{min-width:0}
