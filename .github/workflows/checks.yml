@@ -29,5 +29,11 @@ jobs:
               assert (root/icon['src']).is_file(), icon['src']
           assert (root/'apple-touch-icon.png').is_file()
           assert 'viewport-fit=cover' in html
-          print('Syntax and PWA assets OK')
+          assert len(re.findall(r'class="v48-stat-label"',html)) == 3
+          assert len(re.findall(r'class="v48-dock-icon"',html)) == 6
+          assert len(re.findall(r'class="v50-header-add"',html)) == 2
+          css = (root/'layout-v45.css').read_text()
+          assert '.stat-card.v48-stat-link > .v48-stat-label{display:block!important' in css
+          assert '.mobile-nav .nav-item > .v48-dock-icon{display:grid!important' in css
+          print('Syntax, PWA assets and native component markup OK')
           PY
