@@ -1,0 +1,2 @@
+const {defineConfig,devices}=require("@playwright/test");
+module.exports=defineConfig({testDir:"./tests/browser",timeout:30000,retries:0,workers:1,reporter:"list",use:{baseURL:"http://127.0.0.1:8765",serviceWorkers:"block",trace:"retain-on-failure"},webServer:{command:"python3 -m http.server 8765 --bind 127.0.0.1",url:"http://127.0.0.1:8765",reuseExistingServer:false},projects:[{name:"Android Chromium",use:{...devices["Pixel 7"]}},{name:"iPhone WebKit",use:{...devices["iPhone XR"]}}]});
