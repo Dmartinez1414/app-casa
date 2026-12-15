@@ -6,13 +6,14 @@ test("V58 interface preferences and shared navigation",async({page})=>{
  await account("v58-a");
  for(const ui of ["native","apple","editorial","modular","pop"]){
  await page.locator("#sdThemeOpen").evaluate(b=>b.click());
- await page.locator("#sdInterface").evaluate((e,v)=>{e.value=v;e.dispatchEvent(new Event("change",{bubbles:true}))},ui);
+ await page.locator("#sdInterface + .v51-choices button[data-value="+ui+"]").click();
  await expect(page.locator("html")).toHaveAttribute("data-sd-interface",ui);
  await page.locator("#sdThemeClose").click();
  for(const section of ["inicio","tareas","casa","compra","deseos","calendario"]){
  await page.evaluate(s=>showSection(s),section);
  await expect(page.locator("#"+section)).toBeVisible();
- expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),ui+" "+section).toBeTruthy();
+ await page.locator("#"+section).evaluate(async el=>{await Promise.all(el.getAnimations().map(a=>a.finished.catch(()=>{})));});
+ await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),{message:ui+" "+section+" settled horizontal overflow"}).toBeLessThanOrEqual(2);
  }
  }
  await page.reload();await account("v58-a");await expect(page.locator("html")).toHaveAttribute("data-sd-interface","pop");
