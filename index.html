@@ -29,7 +29,7 @@ html[data-sd-palette="graphite"]{--bg:#EDEEEF;--surface:#FFFFFF;--surface-card:#
 html[data-sd-mode="dark"][data-sd-palette="graphite"]{--primary:#BCC8D4;--primary-soft:#353D46;--surface-card:#292f30;--sd-focus-ring:#BCC8D4}
 html[data-sd-palette="terracotta"]{--bg:#F5EBE4;--surface:#FFFAF6;--surface-card:#FFFAF6;--surface-soft:#ECD5C7;--primary:#98543C;--primary-dark:#4E3027;--text:#4E3027;--primary-soft:#ECD5C7;--border:#ECD5C7}
 html[data-sd-mode="dark"][data-sd-palette="terracotta"]{--primary:#E5AD91;--primary-soft:#49352E;--surface-card:#292f30;--sd-focus-ring:#E5AD91}
-</style><link rel="stylesheet" href="interfaces-v58.css?v=1"></head>
+</style><link rel="stylesheet" href="interfaces-v58.css?v=2"><style>.sd-pop-mascot{display:none}html[data-sd-interface="pop"] #inicio .sd-pop-mascot{display:block;flex-shrink:0;width:clamp(38px,16vw,72px);height:auto}html[data-sd-interface="pop"] #inicio .page-heading::after{display:none!important}</style></head>
 
 <body>
 
@@ -271,7 +271,7 @@ html[data-sd-mode="dark"][data-sd-palette="terracotta"]{--primary:#E5AD91;--prim
     <main class="content"><p id="sdStatus" role="status" aria-live="polite"></p>
 
       <!-- INICIO -->
-      <section id="inicio" class="view active"><div class="page-heading"><div><p class="eyebrow">VUESTRO ESPACIO</p><h2>Hoy, juntos.</h2><p id="currentDate" class="date-label"></p></div></div><div class="v45-bento"><div class="panel v45-progress"><h3>Vuestro progreso</h3><div class="v45-ring" role="img" aria-label="Progreso de tareas"><strong id="v45Percent">0%</strong></div><p><strong id="completedCount">0</strong> tareas completadas</p><button class="text-button" data-go="tareas">Ver tareas</button></div><div class="v45-side"><button type="button" class="stat-card blue v48-stat-link" data-home-target="today" aria-label="Tareas de hoy">
+      <section id="inicio" class="view active"><div class="page-heading"><div><p class="eyebrow">VUESTRO ESPACIO</p><h2>Hoy, juntos.</h2><p id="currentDate" class="date-label"></p></div><svg class="sd-pop-mascot" aria-hidden="true" focusable="false" viewBox="0 0 120 120" width="72" height="72"><path d="M60 4 75 25 99 16 99 43 116 60 96 76 101 101 76 96 60 116 43 96 18 101 24 76 4 60 24 43 20 17 45 25Z" fill="var(--sd-pop-coral)" stroke="var(--sd-pop-ink)" stroke-width="3" stroke-linejoin="round"/><ellipse cx="46" cy="55" rx="4" ry="7" fill="var(--sd-pop-ink)"/><ellipse cx="74" cy="55" rx="4" ry="7" fill="var(--sd-pop-ink)"/><path d="M43 72Q60 89 77 72" fill="none" stroke="var(--sd-pop-ink)" stroke-width="3" stroke-linecap="round"/></svg></div><div class="v45-bento"><div class="panel v45-progress"><h3>Vuestro progreso</h3><div class="v45-ring" role="img" aria-label="Progreso de tareas"><strong id="v45Percent">0%</strong></div><p><strong id="completedCount">0</strong> tareas completadas</p><button class="text-button" data-go="tareas">Ver tareas</button></div><div class="v45-side"><button type="button" class="stat-card blue v48-stat-link" data-home-target="today" aria-label="Tareas de hoy">
             <span></span>
             <span class="v48-stat-label">Para hoy</span>
             <strong id="todayCount">0</strong>
