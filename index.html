@@ -657,6 +657,11 @@ function dateLabel(date) {
   });
 }
 
+/* Keep shared editors outside hidden navigation sections. */
+for(const id of ["taskFormDialog","shoppingFormDialog"]){
+ const dialog=document.getElementById(id);
+ if(dialog)document.getElementById("appContent").append(dialog);
+}
 /* NAVEGACION */
 
 function showSection(section) {
