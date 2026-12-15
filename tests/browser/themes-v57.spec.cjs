@@ -35,3 +35,16 @@ test("task periods omit empty groups and respect owner filter",async({page})=>{
  await page.evaluate(()=>setTaskOwner("Dani"));
  await expect(page.locator("#tasksList .task-period-title")).toHaveText(["Hoy"]);
 });
+
+test("theme icon has accessible target and separation from logout",async({page})=>{
+ await page.route("**/*",r=>new URL(r.request().url()).origin==="http://127.0.0.1:8765"?r.continue():r.abort());
+ await page.goto("/");
+ await page.evaluate(()=>{document.getElementById("authScreen").hidden=true;document.getElementById("appContent").hidden=false;});
+ const theme=page.getByRole("button",{name:"Personalizar apariencia"}),logout=page.locator("#sdLogout");
+ await expect(theme).toBeVisible();
+ const a=await theme.boundingBox(),b=await logout.boundingBox();
+ expect(a.width).toBeGreaterThanOrEqual(44);expect(a.height).toBeGreaterThanOrEqual(44);
+ expect(b.x-a.x-a.width).toBeGreaterThanOrEqual(11.9);
+ expect(b.x+b.width).toBeLessThanOrEqual(await page.evaluate(()=>innerWidth));
+ await theme.click();await expect(page.locator("#sdThemeDialog")).toBeVisible();
+});
