@@ -170,9 +170,10 @@ function renderTasks() {
  const groups=[["overdue","Vencidas"],["today","Hoy"],["week","Próximos 7 días"],["later","Más adelante"]];
  list.innerHTML=groups.map(([kind,label])=>{
  const items=filtered.filter(t=>!t.done&&taskPeriod(t)===kind).sort((a,b)=>a.date.localeCompare(b.date));
- return '<section class="task-period"><h4 class="task-period-title '+kind+'">'+label+'</h4>'+(items.length?items.map(taskHTML).join(""):'<p class="task-period-empty">Sin tareas pendientes.</p>')+'</section>';
+ return items.length?'<section class="task-period"><h4 class="task-period-title '+kind+'">'+label+'</h4>'+items.map(taskHTML).join("")+'</section>':"";
  }).join("")+(filtered.some(t=>t.done)?'<details class="v51-completed"><summary>Completadas · '+filtered.filter(t=>t.done).length+'</summary>'+filtered.filter(t=>t.done).map(taskHTML).join("")+"</details>":"");
 
+ if(!filtered.length)list.innerHTML='<div class="empty-state"><strong>No hay tareas</strong><p>No hay tareas para esta selección.</p></div>';
  renderHome();
 }
 
