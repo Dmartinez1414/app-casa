@@ -48,3 +48,18 @@ test("theme icon has accessible target and separation from logout",async({page})
  expect(b.x+b.width).toBeLessThanOrEqual(await page.evaluate(()=>innerWidth));
  await theme.click();await expect(page.locator("#sdThemeDialog")).toBeVisible();
 });
+
+test("theme contrast on actual component surfaces",async({page})=>{
+ await page.route("**/*",r=>new URL(r.request().url()).origin==="http://127.0.0.1:8765"?r.continue():r.abort());
+ await page.goto("/");
+ await page.evaluate(()=>{document.getElementById("authScreen").hidden=true;document.getElementById("appContent").hidden=false;});
+ for(const palette of ["original","sage","ocean","rose"])for(const mode of ["light","dark"]){
+ const results=await page.evaluate(({palette,mode})=>{
+ document.documentElement.dataset.sdPalette=palette;document.documentElement.dataset.sdMode=mode;
+ const host=document.createElement("div");host.className="panel";host.innerHTML='<div class="v51-choices"><button aria-pressed="true">Opción</button></div><div class="saving-progress">Ahorro</div><div class="task-item"><div class="task-information"><small>Fecha</small></div></div>';document.body.append(host);
+ const lum=c=>{const a=c.match(/[\d.]+/g).slice(0,3).map(Number).map(x=>x/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);return .2126*a[0]+.7152*a[1]+.0722*a[2]};
+ const result=[...host.querySelectorAll("button,.saving-progress,small")].map(e=>{let b=e;while(b&&getComputedStyle(b).backgroundColor==="rgba(0, 0, 0, 0)")b=b.parentElement;const x=lum(getComputedStyle(e).color),y=lum(getComputedStyle(b).backgroundColor);return {label:e.textContent,ratio:(Math.max(x,y)+.05)/(Math.min(x,y)+.05)}});host.remove();return result;
+ },{palette,mode});
+ for(const r of results)expect(r.ratio,palette+" "+mode+" "+r.label).toBeGreaterThanOrEqual(4.5);
+ }
+});
