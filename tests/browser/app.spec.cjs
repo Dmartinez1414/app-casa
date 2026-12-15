@@ -31,7 +31,7 @@ test("task editor opens from list and retains fixture data",async({page})=>{
  await page.locator('#tasksList [data-edit-task="fixture-task"]').click();
  await expect(page.locator("#taskFormDialog")).toBeVisible();
  await expect(page.locator("#taskTitle")).toHaveValue("Preparar maleta ficticia");
- await page.locator('#taskFormDialog [data-close-entry]').click();
+ await page.locator('#taskFormDialog').getByRole('button',{name:'Cerrar',exact:true}).click();
  await expect(page.locator("#taskFormDialog")).not.toBeVisible();
 });
 test("shopping list and add sheet",async({page})=>{
