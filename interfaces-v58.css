@@ -30,3 +30,23 @@ html[data-sd-interface="pop"] #appContent .mobile-nav .nav-item.active .v48-dock
 html[data-sd-interface="pop"] #appContent .brand h1{font-weight:900;letter-spacing:-.06em}
 html[data-sd-interface="pop"] #appContent .page-heading::after{content:"";display:block;width:24px;height:24px;flex-shrink:0;background:var(--sd-pop-coral);border:2px solid var(--sd-pop-ink);transform:rotate(12deg);border-radius:5px;pointer-events:none}
 @media(max-width:380px){html[data-sd-interface="pop"] #appContent .page-heading::after{display:none}}
+
+/* Refined dashboard hierarchy, no DOM relocation or duplicated controls. */
+html[data-sd-interface="apple"] #inicio .v45-bento{grid-template-columns:repeat(2,minmax(0,1fr))}
+html[data-sd-interface="apple"] #inicio .v45-bento .v45-progress{grid-column:1/-1!important;grid-row:auto!important}
+html[data-sd-interface="apple"] #inicio .v45-bento .v45-side{grid-column:1/-1!important;grid-row:auto!important;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+html[data-sd-interface="apple"] #inicio .v45-bento :is(.stat-card,.v45-new){grid-row:auto!important;min-height:88px}
+html[data-sd-interface="editorial"] #inicio .v45-bento{display:grid;grid-template-columns:1fr;gap:12px}
+html[data-sd-interface="editorial"] #inicio .v45-bento>*{grid-column:1/-1!important;grid-row:auto!important}
+html[data-sd-interface="editorial"] #inicio .v45-side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+html[data-sd-interface="editorial"] #appContent .page-heading{border-bottom:2px solid var(--text);border-radius:0!important}
+html[data-sd-interface="modular"] #inicio .v45-bento .v45-progress{min-height:150px}
+html[data-sd-interface="pop"] #inicio .v45-bento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+html[data-sd-interface="pop"] #inicio .v45-bento>*{grid-column:auto!important;grid-row:auto!important}
+html[data-sd-interface="pop"] #inicio .v45-bento :is(.v45-progress,.v45-new){grid-column:1/-1!important}
+html[data-sd-interface="pop"] #inicio .v45-side{display:grid;gap:10px}
+html[data-sd-interface="pop"] #inicio .page-heading::after{width:64px;height:64px;transform:rotate(-8deg);border:0;background:var(--sd-pop-coral);clip-path:polygon(50% 0,62% 22%,85% 10%,87% 35%,100% 50%,80% 63%,90% 90%,64% 85%,50% 100%,36% 80%,10% 90%,20% 62%,0 50%,20% 35%,10% 10%,38% 22%)}
+html[data-sd-interface="pop"] #inicio .v45-new::after{content:"";width:34px;height:34px;flex-shrink:0;background:var(--sd-pop-ink);clip-path:polygon(0 42%,100% 0,70% 100%,48% 60%);pointer-events:none}
+html[data-sd-interface="pop"] #appContent :is(.task-item,.grocery-heading){border-bottom:1px solid var(--border)}
+html[data-sd-interface="pop"] #appContent :is(.primary-button,.v50-header-add){border:2px solid var(--text);border-radius:10px}
+@media(max-width:380px){html[data-sd-interface="pop"] #inicio .page-heading::after{width:36px;height:36px;display:block}}
