@@ -1675,3 +1675,7 @@ input:not([type=checkbox]),select,textarea{font-size:16px!important;max-width:10
 .nav-item,.primary-button,.cal-cell,.task-choice-group button,.check-button,.cal-add-plan{transition:background-color var(--sd-motion-fast) ease,color var(--sd-motion-fast) ease,opacity var(--sd-motion-fast) ease,transform var(--sd-motion-fast) var(--sd-ease)}
 .primary-button:active,.cal-add-plan:active,.task-choice-group button:active,.check-button:active{transform:scale(.97)}
 @media(prefers-reduced-motion:reduce){.entry-dialog,#calDialog,.entry-dialog::backdrop,#calDialog::backdrop,.task-swipe>.task-item,.nav-item,.primary-button,.cal-cell,.task-choice-group button,.check-button,.cal-add-plan{animation:none!important;transition:none!important}.primary-button:active,.cal-add-plan:active,.task-choice-group button:active,.check-button:active{transform:none}}
+
+/* Daily details must never occupy the monthly calendar layout. */
+#calDayDialog:not([open]){display:none!important;visibility:hidden!important;pointer-events:none!important;}
+#calDayDialog[open]{display:block;visibility:visible;pointer-events:auto;}
