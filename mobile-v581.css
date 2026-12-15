@@ -1,0 +1,47 @@
+/* V58.1 — shared mobile geometry; no business logic. */
+:root{--sd-vv-height:100dvh;--sd-vv-inset:0px;--sd-fab-bottom:calc(94px + env(safe-area-inset-bottom));--sd-on-primary:#fff}
+html[data-sd-mode="dark"]{--sd-on-primary:#182321}
+/* Themes affect colour, not spacing; preserve POP's intentional multicolour. */
+html[data-sd-palette]:not([data-sd-palette="original"]) :is(.app .topbar,.mobile-nav,.v47-wallet,.v46-house-bento #sdInventory){background:var(--surface)!important;color:var(--text);border-color:var(--border)}
+html[data-sd-palette]:not([data-sd-palette="original"]) :is(.cal-controls button,.cal-cell:not(.chosen),.v46-inventory-tabs button,.v51-choices button,.owner-segments button,.filter-btn,.text-button){background:var(--primary-soft);color:var(--text);border-color:var(--border)}
+html[data-sd-palette]:not([data-sd-palette="original"]) :is(.v51-choices button[aria-pressed=true],.owner-segments button.active,.filter-btn.active,.cal-cell.chosen){background:var(--primary)!important;color:var(--sd-on-primary)!important}
+html[data-sd-palette]:not([data-sd-palette="original"]) :is(.app .topbar .brand h1,.app .topbar .brand p,.v50-compact-title,.topbar #sdLogout,.topbar #sdThemeOpen,.panel-heading h3,.house-card h3,.task-information strong,.cal-event strong,.entry-dialog h3){color:var(--text)}
+html[data-sd-palette]:not([data-sd-palette="original"]) :is(.task-information small,.panel-heading p,.date-label,.grocery-heading,.stat-card.v48-stat-link>.v48-stat-label){color:var(--muted)}
+html[data-sd-palette]:not([data-sd-palette="original"]) :is(.entry-dialog,#calDialog) :is(input:not([type=hidden]):not([type=checkbox]):not([type=radio]),select,textarea){background:var(--surface);color:var(--text);border-color:var(--border)}
+html[data-sd-palette]:not([data-sd-palette="original"]):not([data-sd-interface="pop"]) #appContent .page-heading{background:transparent}
+html[data-sd-mode="dark"][data-sd-palette] :is(.v51-choices button[aria-pressed=true],.filter-btn.active){background:var(--primary-soft)!important;color:var(--text)!important}
+#appContent :is(.panel-heading,.task-information,.page-heading>div,.house-card,.quick-action,.v45-side,.v45-bento>*,.cal-event,.grocery-heading){min-width:0;max-width:100%;overflow-wrap:anywhere}
+#appContent :is(.panel-heading,.cal-controls,.task-item,.grocery-heading){gap:8px}
+#appContent :is(.panel-heading,.cal-controls){flex-wrap:wrap}
+#appContent :is(.panel-heading button,.cal-controls button,.text-button){max-width:100%;white-space:normal;overflow-wrap:anywhere}
+#appContent .task-information{flex:1 1 0}
+#appContent .task-item .status{flex-shrink:0;max-width:40%;white-space:normal}
+#appContent .v45-bento .stat-card{padding:14px!important}
+#appContent .v48-stat-link{padding-right:25px!important}
+#appContent .v48-stat-link:after{right:8px}
+html[data-sd-interface="pop"] #appContent .page-heading{padding:16px!important;display:flex;align-items:center;gap:10px;overflow-wrap:anywhere}
+html[data-sd-interface="pop"] #appContent .v45-bento :is(.stat-card,.v45-new) :is(strong,small,span,b){color:var(--sd-pop-ink)!important}
+@media(max-width:700px){
+ /* Keep the same existing event handlers; never hide the add action on scroll. */
+ #appContent #tareas .v50-header-add,#appContent #compra .v50-header-add{display:none!important}
+ #appContent #tareas.active .entry-fab,#appContent #compra.active .entry-fab{display:grid!important;position:fixed;inset:auto max(16px,env(safe-area-inset-right)) var(--sd-fab-bottom) auto;z-index:110;width:56px;height:56px;border-radius:50%;background:var(--primary);color:var(--sd-on-primary);place-items:center}
+ #appContent:is([data-section="tareas"],[data-section="compra"]) .content{padding-bottom:calc(var(--sd-fab-bottom) + 72px)!important}
+ #appContent.sd-keyboard-open .entry-fab{visibility:hidden;pointer-events:none}
+ #appContent .mobile-nav .nav-item small{font-size:clamp(9px,2.7vw,12px)!important;letter-spacing:0;white-space:nowrap}
+ #appContent .mobile-nav .nav-item{padding-inline:1px!important}
+ #appContent .topbar{gap:8px}
+ #appContent .topbar .brand{min-width:0}
+ #appContent .topbar .user-badge{gap:6px;max-width:55%}
+ #appContent .topbar .user-badge span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+ #appContent .content>.view .panel{padding:16px}
+ #appContent .content>.view .page-heading{min-width:0}
+ #appContent .v45-bento .stat-card strong{font-size:clamp(22px,6.5vw,30px)}
+ /* All native dialogs, including dynamically created travel/inventory forms. */
+ html body dialog[open]{box-sizing:border-box;position:fixed!important;inset:auto 0 var(--sd-vv-inset) 0!important;margin:0 auto!important;width:100%!important;max-width:560px;max-height:calc(var(--sd-vv-height) - 8px)!important;overflow-y:auto!important;overflow-x:hidden;overscroll-behavior:contain;scroll-padding-top:72px;scroll-padding-bottom:24px;padding:16px max(16px,env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));border-radius:24px 24px 0 0!important;background:var(--surface);color:var(--text)}
+ html.sd-vv-keyboard body dialog[open]{padding-bottom:18px!important;transition:none!important;animation:none!important;transform:none!important}
+ html body dialog[open] :is(input:not([type=hidden]):not([type=checkbox]):not([type=radio]),textarea,select){box-sizing:border-box;font-size:16px!important;min-width:0;max-width:100%;scroll-margin-block:12px;min-height:44px}
+ html body dialog[open] :is(.entry-dialog-head,.cal-form,.form-group,label){min-width:0;max-width:100%;overflow-wrap:anywhere}
+ html.sd-vv-keyboard body dialog[open] .entry-dialog-head{position:relative;top:auto}
+ html.sd-vv-keyboard body dialog[open] .sheet-grip{display:none}
+}
+@media(max-width:360px){html[data-sd-interface="modular"] #inicio .v45-bento{grid-template-columns:1fr}#appContent .v45-side{grid-template-columns:1fr!important}#appContent .task-item{gap:6px}}
