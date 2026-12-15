@@ -14,7 +14,7 @@ async function sdRefresh(){
  if(t.error||s.error)throw t.error||s.error;
  tasks=t.data.map(x=>({id:x.id,title:x.title,tripId:x.trip_id,tripTitle:x.sd_trips?.destination||"",eventId:x.calendar_event_id,eventTitle:x.calendar_event_id?(x.sd_calendar_events?.title||x.description?.replace(/^Evento: /,"")||""):"",owner:sdOwner(x,ctx),assignedId:x.assigned_to_user_id,category:x.category,date:x.due_date||"9999-12-31",repeat:repeatLabels[x.repeat_rule]||"Ninguna",done:x.is_done}));
  shopping=s.data.map(x=>({id:x.id,name:x.name,quantity:x.quantity,assignedId:x.assigned_to_user_id,owner:sdOwner(x,ctx),done:x.is_done}));
- const snapshot=JSON.stringify([todayString(),tasks,shopping]);if(snapshot!==sdLastSnapshot&&!document.querySelector(".swipe-open")){sdLastSnapshot=snapshot;renderAll();window.dispatchEvent(new Event("sd-tasks-refreshed"))}sdStatus("");
+ const snapshot=JSON.stringify([todayString(),tasks,shopping]);if(snapshot!==sdLastSnapshot&&!document.querySelector(".swipe-open")){sdLastSnapshot=snapshot;renderAll()}window.dispatchEvent(new Event("sd-tasks-refreshed"));sdStatus("");
  if(document.querySelector(".view.active")?.id==="inicio")await sdHomePlans(ctx);
  }catch(e){if(ctx===sdContext)sdStatus("Sin conexión o error de sincronización. Se reintentará.");}
  finally{sdLoading=false;if(sdPendingRefresh){sdPendingRefresh=false;queueMicrotask(sdRefresh);}}
@@ -30,7 +30,7 @@ async function sdWrite(table,action,data,id){
  else q=q.delete().eq("id",id).eq("household_id",ctx.home);
  const res=await q.select("id");if(res.error)throw res.error;
  if(!res.data.length)throw Error("No se ha modificado el elemento");
- if(ctx!==sdContext)return false;if(backup)sdUndo(ctx,table,backup);sdLastSnapshot="";sdPlanSnapshot="";await sdRefresh();window.dispatchEvent(new Event("sd-data-changed"));return ctx===sdContext;
+ if(ctx!==sdContext)return false;if(table==="sd_tasks"&&action==="delete"){tasks=tasks.filter(t=>t.id!==id);renderAll();window.dispatchEvent(new Event("sd-tasks-refreshed"))}if(table==="sd_tasks"&&action==="update"&&Object.hasOwn(data,"is_done")){tasks=tasks.map(t=>t.id===id?{...t,done:data.is_done}:t);renderAll();window.dispatchEvent(new Event("sd-tasks-refreshed"))}if(backup)sdUndo(ctx,table,backup);sdLastSnapshot="";sdPlanSnapshot="";await sdRefresh();window.dispatchEvent(new Event("sd-data-changed"));return ctx===sdContext;
  }catch(e){sdStatus("No se ha guardado: "+e.message);return false;}finally{sdBusy=false;}
 }
 window.sdDisconnect=()=>{clearInterval(sdTimer);sdContext=null;window.dispatchEvent(new Event("sd-context"));sdLastSnapshot="";sdPlanSnapshot="";sdPendingRefresh=false;document.querySelectorAll("dialog[open]").forEach(d=>d.close());tasks=[];shopping=[];renderAll();document.getElementById("homePlans").textContent="Cargando agenda…";sdStatus("");};
