@@ -1,0 +1,11 @@
+/* V55: mobile interaction layer, independent of data and theme. */
+@media(max-width:700px){
+ .mobile-nav button,.entry-dialog button { -webkit-tap-highlight-color:transparent; }
+ .mobile-nav button:active .v48-dock-icon { transform:scale(.92); }
+ .entry-dialog { max-height:calc(var(--sd-visible-height,100dvh) - 12px); overscroll-behavior-y:contain; }
+ #appContent.sd-keyboard-open .mobile-nav { visibility:hidden; pointer-events:none; }
+}
+@media(prefers-reduced-motion:reduce){
+ .mobile-nav button:active .v48-dock-icon {transform:none;}
+ .v50-dock-indicator {transition:none!important;}
+}
