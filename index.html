@@ -664,11 +664,14 @@ for(const id of ["taskFormDialog","shoppingFormDialog"]){
 }
 /* NAVEGACION */
 
+const sdScrollPositions=new Map();
+window.addEventListener('sd-context',()=>sdScrollPositions.clear());
 function showSection(section, motionOffset) {
   const previous=document.querySelector('.view.active')?.id;
   const nextView=document.getElementById(section);
   const order=['inicio','tareas','casa','compra','deseos','calendario'];
   if(previous===section){window.dispatchEvent(new CustomEvent("sd-section",{detail:section}));return;}
+  if(previous)sdScrollPositions.set(previous,window.scrollY);
   document.querySelectorAll(".view").forEach(view => {
     view.classList.toggle("active", view.id === section);
   });
@@ -680,7 +683,7 @@ function showSection(section, motionOffset) {
     );
   });
 
-  window.scrollTo({ top: 0, behavior: "instant" });
+  window.scrollTo({ top: sdScrollPositions.get(section)||0, behavior: "instant" });
   document.querySelectorAll(".nav-item").forEach(b=>{if(b.dataset.section===section)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
   window.dispatchEvent(new CustomEvent("sd-section",{detail:section}));
   if(previous&&nextView?.animate&&!matchMedia("(prefers-reduced-motion: reduce)").matches){nextView.getAnimations().forEach(a=>a.cancel());const direction=order.indexOf(section)>order.indexOf(previous)?1:-1;nextView.animate([{opacity:.86,transform:`translate3d(${motionOffset??direction*24}px,0,0)`},{opacity:1,transform:"translate3d(0,0,0)"}],{duration:280,easing:"cubic-bezier(.22,1,.36,1)"});}
@@ -895,6 +898,6 @@ renderAll();
 <script src="cloud.js?v=13"></script>
 <script src="calendar.js?v=18"></script><script src="auth.js?v=5"></script>
 <script>if("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js?v=2",{updateViaCache:"none"}).catch(console.error);</script>
-<script src="wishes.js?v=14"></script><script src="sheets.js?v=4"></script><script src="tab-swipe.js?v=3"></script><script src="inventory.js?v=1"></script>
+<script src="wishes.js?v=15"></script><script src="sheets.js?v=4"></script><script src="tab-swipe.js?v=3"></script><script src="inventory.js?v=1"></script>
 </body>
 </html>
