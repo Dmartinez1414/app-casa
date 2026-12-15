@@ -1,0 +1,32 @@
+/* V58 presentation only: existing DOM, events and data remain shared. */
+html[data-sd-interface]:not([data-sd-interface="native"]) #appContent :is(.panel,.stat-card,.house-card,.quick-action,.cal-event,.transport-pass,.stay-card,.activity-card){min-width:0;overflow-wrap:anywhere}
+html[data-sd-interface="apple"] #appContent :is(.panel,.stat-card,.house-card,.quick-action,.cal-event,.transport-pass,.stay-card,.activity-card){border-radius:24px!important;background:var(--surface)!important;color:var(--text);border:1px solid var(--border);box-shadow:0 4px 16px #0000000c}
+html[data-sd-interface="apple"] #appContent .page-heading h2{font-size:clamp(28px,7vw,42px);letter-spacing:-.045em}
+html[data-sd-interface="apple"] #inicio .v45-bento{gap:12px}
+html[data-sd-interface="apple"] #inicio .v45-side{gap:12px}
+html[data-sd-interface="apple"] #appContent .v48-dock-icon{border-radius:14px}
+html[data-sd-interface="editorial"] #appContent :is(.page-heading h2,.panel h3,.house-card h3){font-family:Georgia,serif;font-weight:500;letter-spacing:-.035em}
+html[data-sd-interface="editorial"] #appContent .page-heading h2{font-size:clamp(30px,8vw,48px)}
+html[data-sd-interface="editorial"] #appContent :is(.panel,.stat-card,.house-card,.quick-action,.cal-event){border-radius:0!important;box-shadow:none!important;border:0;border-bottom:1px solid var(--border);background:var(--surface)!important;color:var(--text)}
+html[data-sd-interface="editorial"] #appContent .eyebrow{letter-spacing:.14em;text-transform:uppercase}
+html[data-sd-interface="editorial"] #appContent .v45-ring{border-radius:50%}
+html[data-sd-interface="modular"] #appContent :is(.panel,.stat-card,.house-card,.quick-action,.cal-event,.transport-pass,.stay-card,.activity-card){border-radius:10px!important;border:1px solid var(--border);box-shadow:none!important;background:var(--surface)!important;color:var(--text)}
+html[data-sd-interface="modular"] #inicio .v45-bento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+html[data-sd-interface="modular"] #inicio .v45-bento>*{grid-column:auto!important;grid-row:auto!important}
+html[data-sd-interface="modular"] #inicio .v45-side{display:grid;gap:8px}
+html[data-sd-interface="modular"] #appContent .page-heading h2{font-weight:750;letter-spacing:-.03em}
+html[data-sd-interface="pop"]{--sd-pop-ink:#171717;--sd-pop-yellow:#FAD85D;--sd-pop-coral:#FF947C;--sd-pop-purple:#C6B4FF;--sd-pop-green:#BFE887;--sd-pop-blue:#8DDDF3;--sd-pop-pink:#FFA8D4}
+html[data-sd-interface="pop"][data-sd-pop-color="palette"]{--sd-pop-ink:var(--text);--sd-pop-yellow:var(--surface-soft);--sd-pop-coral:var(--surface-soft);--sd-pop-purple:var(--surface-soft);--sd-pop-green:var(--surface-soft);--sd-pop-blue:var(--surface-soft);--sd-pop-pink:var(--surface-soft)}
+html[data-sd-interface="pop"] #appContent :is(.panel,.stat-card,.house-card,.quick-action,.cal-event,.transport-pass,.stay-card,.activity-card){border:2px solid var(--text)!important;border-radius:12px!important;box-shadow:3px 3px 0 var(--text)!important}
+html[data-sd-interface="pop"] #appContent .page-heading{background:var(--sd-pop-yellow)!important;color:var(--sd-pop-ink)!important;border:2px solid var(--text);border-radius:12px;padding:16px}
+html[data-sd-interface="pop"] #appContent .page-heading :is(h2,p){color:var(--sd-pop-ink)!important}
+html[data-sd-interface="pop"] #appContent .page-heading h2{font-size:clamp(28px,7vw,44px);font-weight:900;letter-spacing:-.05em}
+html[data-sd-interface="pop"] #inicio .v45-bento .stat-card.blue{background:var(--sd-pop-coral)!important}
+html[data-sd-interface="pop"] #inicio .v45-bento .stat-card.pink{background:var(--sd-pop-purple)!important}
+html[data-sd-interface="pop"] #inicio .v45-bento .stat-card.green{background:var(--sd-pop-green)!important}
+html[data-sd-interface="pop"] #inicio .v45-bento .v45-new{background:var(--sd-pop-pink)!important}
+html[data-sd-interface="pop"] #inicio .v45-bento :is(.stat-card,.v45-new),html[data-sd-interface="pop"] #inicio .v45-bento :is(.stat-card,.v45-new) :is(strong,small,span,b){color:var(--sd-pop-ink)!important}
+html[data-sd-interface="pop"] #appContent .mobile-nav .nav-item.active .v48-dock-icon{background:var(--sd-pop-yellow)!important;color:var(--sd-pop-ink)!important;border:1px solid var(--sd-pop-ink)}
+html[data-sd-interface="pop"] #appContent .brand h1{font-weight:900;letter-spacing:-.06em}
+html[data-sd-interface="pop"] #appContent .page-heading::after{content:"";display:block;width:24px;height:24px;flex-shrink:0;background:var(--sd-pop-coral);border:2px solid var(--sd-pop-ink);transform:rotate(12deg);border-radius:5px;pointer-events:none}
+@media(max-width:380px){html[data-sd-interface="pop"] #appContent .page-heading::after{display:none}}
