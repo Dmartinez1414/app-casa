@@ -1,0 +1,903 @@
+
+<!DOCTYPE html>
+<html lang="es" data-demo="v44.3">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#F7F3ED">
+  <title>SinDramas | Nuestra vida organizada</title>
+ <link rel="stylesheet" href="../../estilos.css?v=32">
+<style>[hidden]{display:none!important}</style><link rel="apple-touch-icon" sizes="180x180" href="/app-casa/icon-sindramas-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="SinDramas"><style>.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}.cal-cell{min-width:0;min-height:44px;border:0;border-radius:10px;background:#eee5da;color:#594335;padding:4px;cursor:pointer}.cal-cell.chosen{background:#594335;color:white}.cal-cell.outside{opacity:.45}.cal-dots{display:flex;justify-content:center;gap:2px;flex-wrap:wrap}.cal-dots i{width:6px;height:6px;border-radius:50%}.cal-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.cal-controls button,.cal-event button,#calCancel{border:0;background:#eee2d5;color:#594335;border-radius:10px;padding:8px 12px;cursor:pointer}.cal-form,.meal-row{display:grid;gap:10px;margin-top:16px}.cal-form label,.meal-row label{display:grid;gap:4px}.cal-form input,.cal-form select,.cal-form textarea,.meal-row input{width:100%;min-width:0;padding:10px;border:1px solid #d5d9d2;border-radius:10px;font:inherit}.meal-row{padding:12px 0;border-bottom:1px solid #ddd}.cal-event{border-left:4px solid;padding:10px;margin:10px 0;background:#f7f3ed;border-radius:8px}.cal-event button{margin:5px 5px 0 0}#calLegend,#calStatus{font-size:.8rem;margin:10px 0}#mealForm>.primary-button{margin-top:12px}@media(max-width:700px){.mobile-nav .nav-item{min-width:0;flex:1;padding-inline:2px}.mobile-nav .nav-item small{font-size:10px}}</style><style>@media(display-mode:standalone){body{overscroll-behavior-y:none}.mobile-nav{padding-bottom:max(12px,env(safe-area-inset-bottom))}.app{min-height:100dvh}.topbar{padding-top:max(12px,env(safe-area-inset-top))}input,select,textarea{font-size:16px!important}}</style><link rel="icon" type="image/png" sizes="192x192" href="../../icon-nordic-192.png"><style>.mobile-nav .nav-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:56px}.mobile-nav .nav-line-icon{width:22px;height:22px;flex-shrink:0}.content{padding-bottom:calc(110px + env(safe-area-inset-bottom))}</style><style>.wish-panel{margin-bottom:16px}.wish-panel h3{margin-bottom:12px}.wish-panel .cal-event p{overflow-wrap:anywhere;font-size:15px}.wish-panel .text-button{margin:4px}.wish-panel input[type=checkbox]{width:22px;min-height:22px;margin-right:10px}.mobile-nav .nav-item small{font-size:clamp(10px,2.9vw,13px)!important}#wishStatus{color:#9a4f3e;padding-inline:16px}</style><style>.demo-banner{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 16px;font-size:12px;background:#fff9;color:#34443a;border-radius:16px;margin:8px}.demo-banner button{border:0;background:transparent;color:inherit;text-decoration:underline;min-height:44px}.panel,.cal-event,.task-item{border-radius:20px!important}.primary-button{border-radius:18px!important}.mobile-nav{border-radius:26px 26px 0 0!important}.saving-progress{border-radius:20px!important}body{background:radial-gradient(at 10% 5%,#cbd9bb,transparent 55%),radial-gradient(at 95% 45%,#f0d7bd,transparent 65%),#f7f3ed!important;background-attachment:fixed!important}.panel,.cal-event,.task-item,.mobile-nav,.entry-dialog,.topbar{background:rgba(255,253,246,.83)!important;border:1px solid #ffffffc0!important;box-shadow:0 6px 22px #526b5814;backdrop-filter:blur(12px)}.primary-button{background:#526b58!important}.saving-progress{background:#dce7d9!important}</style></head>
+
+<body>
+
+<!-- =========================================
+     SINDRAMAS - PANTALLA DE ACCESO
+========================================= -->
+
+<main id="authScreen" class="auth-screen">
+
+  <section class="auth-card">
+
+    <div class="auth-brand">
+      <img class="auth-app-icon" src="/app-casa/icon-sindramas-180.png" alt="Logo de SinDramas" width="72" height="72">
+      <div>
+        <h1>SinDramas</h1>
+        <p>Vuestro espacio compartido</p>
+      </div>
+    </div>
+
+    <div class="auth-heading">
+      <p class="auth-eyebrow">BIENVENIDOS</p>
+      <h2>Todo en orden.<br>Juntos.</h2>
+      <p id="authSubtitle">
+        Organizarnos mejor también es cuidarnos.
+      </p>
+    </div>
+
+    <!-- REGISTRO E INICIO DE SESION -->
+
+    <form id="authForm">
+
+      <div class="auth-field">
+        <label for="authEmail">Correo electrónico</label>
+        <input
+          id="authEmail"
+          type="email"
+          placeholder="tu@email.com"
+          autocomplete="email"
+          required
+        >
+      </div>
+
+      <div class="auth-field">
+        <label for="authPassword">Contraseña</label>
+        <input
+          id="authPassword"
+          type="password"
+          placeholder="Mínimo 8 caracteres"
+          minlength="8"
+          autocomplete="current-password"
+          required
+        >
+      </div>
+
+      <button id="authSubmit" class="auth-main-button" type="submit">
+        Entrar
+      </button>
+
+    </form>
+
+    <button
+      id="toggleAuthMode"
+      class="auth-secondary-button"
+      type="button"
+    >
+      ¿No tienes cuenta? Crear cuenta
+    </button>
+
+    <!-- CREAR O UNIRSE A UN HOGAR -->
+
+    <section id="householdSetup" hidden>
+
+      <div class="auth-divider"></div>
+
+      <h3>Vuestro hogar </h3>
+
+      <p class="auth-description">
+        Puedes crear un hogar nuevo o unirte al que ya ha creado tu pareja.
+      </p>
+
+      <form id="createHouseholdForm">
+
+        <div class="auth-field">
+          <label for="householdName">Nombre del hogar</label>
+          <input
+            id="householdName"
+            type="text"
+            value="Nuestro hogar"
+            maxlength="80"
+          >
+        </div>
+
+        <button
+          id="createHouseholdButton"
+          class="auth-main-button"
+          type="submit"
+        >
+          Crear hogar
+        </button>
+
+      </form>
+
+      <div class="auth-divider"></div>
+
+      <form id="joinHouseholdForm">
+
+        <div class="auth-field">
+          <label for="inviteCode">Código de invitación</label>
+          <input
+            id="inviteCode"
+            type="text"
+            placeholder="Introduce el código"
+            autocomplete="off"
+            required
+          >
+        </div>
+
+        <button
+          id="joinHouseholdButton"
+          class="auth-secondary-action"
+          type="submit"
+        >
+          Unirme al hogar
+        </button>
+
+      </form>
+
+    </section>
+
+    <!-- HOGAR CONFIGURADO -->
+
+    <section id="readyPanel" hidden>
+
+      <div class="auth-divider"></div>
+
+      <div class="ready-icon">✓</div>
+
+      <h3>¡Ya estáis dentro!</h3>
+
+      <p class="auth-description">
+        Tu cuenta está vinculada al hogar compartido.
+      </p>
+
+      <div class="auth-info-box">
+        <small>CUENTA</small>
+        <strong id="readyEmail"></strong>
+
+        <small>VUESTRO HOGAR</small>
+        <strong id="readyHouseholdName"></strong>
+
+        <small>CÓDIGO DE INVITACIÓN</small>
+        <strong id="readyInviteCode" class="invite-code"></strong>
+
+        <button
+          id="copyInviteButton"
+          class="auth-secondary-action"
+          type="button"
+        >
+          Copiar código
+        </button>
+      </div>
+
+      <p class="auth-next-step">
+        Siguiente paso: conectar vuestras tareas y compras con la nube.
+      </p>
+
+      <button
+        id="signOutButton"
+        class="auth-secondary-button"
+        type="button"
+      >
+        Cerrar sesión
+      </button>
+
+    </section>
+
+    <p
+      id="authMessage"
+      class="auth-message"
+      role="status"
+      aria-live="polite"
+    ></p>
+
+    <p class="auth-footer">
+      Un equipo, una casa y cero dramas.
+    </p>
+
+  </section>
+
+</main>
+
+<div class="app" id="appContent" hidden>
+
+  <!-- CABECERA -->
+  <header class="topbar">
+    <div class="brand">
+      <img class="brand-app-icon" src="/app-casa/icon-sindramas-180.png" alt="" width="48" height="48">
+      <div>
+        <h1>SinDramas</h1>
+        <p>La vida en orden, juntos.</p>
+      </div>
+    </div>
+
+    <div class="user-badge"><button type="button" id="sdLogout" class="text-button">Salir</button>
+      <span class="avatar">D</span>
+      <span class="avatar avatar-marta">M</span>
+    </div>
+  </header>
+
+  <div class="layout">
+
+    <!-- MENU LATERAL -->
+    <aside class="sidebar">
+      <p class="menu-label">MENÚ PRINCIPAL</p>
+
+      <button class="nav-item active" data-section="inicio">
+        <span></span> Inicio
+      </button>
+
+      <button class="nav-item" data-section="tareas">
+        <span></span> Tareas
+      </button>
+
+      <button class="nav-item" data-section="casa">
+        <span></span> Nuestra casa
+      </button>
+
+      <button class="nav-item" data-section="compra">
+        <span></span> Lista de compra
+      </button>
+
+      <button class="nav-item" data-section="deseos">Deseos</button><button class="nav-item" data-section="calendario"><span></span> Calendario</button><div class="sidebar-note">
+        <span></span>
+        <p>Un equipo, una casa y cero dramas.</p>
+      </div>
+    </aside>
+
+    <!-- CONTENIDO -->
+    <main class="content"><p id="sdStatus" role="status" aria-live="polite"></p>
+
+      <!-- INICIO -->
+      <section id="inicio" class="view active">
+
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">VUESTRO ESPACIO</p>
+            <h2>¡Hola, equipo! </h2>
+            <p>Esto es lo que tenemos entre manos.</p>
+          </div>
+          <div class="date-label" id="currentDate"></div>
+        </div>
+
+        <div class="welcome-card">
+          <div>
+            <span class="welcome-tag">SIN DRAMAS, POR FAVOR</span>
+            <h2>Organizarnos mejor<br>también es cuidarnos.</h2>
+            <p>Un pequeño paso cada día.</p>
+            <button class="light-button" data-go="tareas">
+              Ver mis tareas 
+            </button>
+          </div>
+          <div class="welcome-emoji"></div>
+        </div>
+
+        <div class="stats-grid">
+
+          <div class="stat-card pink">
+            <span></span>
+            <p>Tareas vencidas</p>
+            <h3 id="overdueCount">0</h3>
+          </div>
+
+          <div class="stat-card blue">
+            <span></span>
+            <p>Para hoy</p>
+            <h3 id="todayCount">0</h3>
+          </div>
+
+          <div class="stat-card green">
+            <span></span>
+            <p>Compra pendiente</p>
+            <h3 id="shoppingCount">0</h3>
+          </div>
+
+          <div class="stat-card yellow">
+            <span></span>
+            <p>Tareas completadas</p>
+            <h3 id="completedCount">0</h3>
+          </div>
+
+        </div>
+
+        <div class="panel"><div class="panel-heading"><div><h3>Próximos planes</h3><p>Vuestra agenda de los próximos 7 días</p></div><button class="text-button" data-go="calendario">Ver agenda</button></div><div id="homePlans" aria-live="polite">Cargando agenda…</div></div>
+        <div class="dashboard-grid">
+
+          <div class="panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Tareas pendientes</h3>
+                <p>Vencidas, hoy y próximos 3 días</p>
+              </div>
+              <button class="text-button" data-go="tareas">Ver todas </button>
+            </div>
+
+            <div id="homeTasks" class="task-list"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Accesos rápidos</h3>
+                <p>¿Qué necesitamos hacer?</p>
+              </div>
+            </div>
+
+            <button class="quick-action" data-go="tareas">
+              <span class="quick-icon purple"></span>
+              <span>
+                <strong>Nueva tarea</strong>
+                <small>Añadir algo pendiente</small>
+              </span>
+              <b></b>
+            </button>
+
+            <button class="quick-action" data-go="compra">
+              <span class="quick-icon orange"></span>
+              <span>
+                <strong>Añadir a la compra</strong>
+                <small>Que no se nos olvide nada</small>
+              </span>
+              <b></b>
+            </button>
+
+            <button class="quick-action" data-go="casa">
+              <span class="quick-icon green-bg"></span>
+              <span>
+                <strong>Consultar nuestra casa</strong>
+                <small>Inventario y mantenimiento</small>
+              </span>
+              <b></b>
+            </button>
+          </div>
+
+        </div>
+      </section>
+
+
+      <!-- TAREAS -->
+      <section id="tareas" class="view">
+
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">ORGANIZACIÓN</p>
+            <h2>Nuestras tareas </h2>
+            <p>Todo organizado para que no se nos escape nada.</p>
+          </div>
+        </div>
+
+        
+
+        <div class="owner-segments" role="group" aria-label="Filtrar por responsable"><button type="button" data-owner="all" aria-pressed="true" class="active">Todas</button><button type="button" data-owner="Yo" aria-pressed="false">Mías</button><button type="button" data-owner="Ambos" aria-pressed="false">Conjuntas</button><button type="button" data-owner="Mi pareja" aria-pressed="false">Mi pareja</button></div>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <div>
+              <h3>Listado de tareas</h3>
+              <p>Marca las tareas cuando estén terminadas.</p>
+            </div>
+          </div>
+          <div id="tasksList" class="task-list"></div>
+        </div>
+
+      <button type="button" class="entry-fab" data-open-entry="taskForm" aria-label="Crear tarea"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><dialog class="entry-dialog" id="taskFormDialog" aria-labelledby="taskFormHeading"><div class="entry-dialog-head"><h3 id="taskFormHeading">Crear tarea</h3><button type="button" class="text-button" data-close-entry="taskForm">Cerrar</button></div><p class="entry-error" role="alert"></p><form id="taskForm">
+
+            <div class="form-group">
+              <label>¿Qué tenemos que hacer?</label>
+              <input
+                id="taskTitle"
+                type="text"
+                placeholder="Ej. Limpiar los filtros del aire"
+                required
+              >
+            </div>
+
+            <div class="form-row">
+
+              <div class="form-group">
+                <label>Responsable</label>
+                <div id="taskOwnerChoices" class="task-choice-group" role="group" aria-label="Responsable"></div><select id="taskOwner" hidden>
+                  <option value="Dani">Dani</option>
+                  <option value="Marta">Marta</option>
+                  <option value="Ambos">Ambos</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Fecha límite</label>
+                <input id="taskDate" type="date" required>
+              </div>
+
+            </div>
+
+            <div class="form-group">
+              <label>Categoría</label><div id="taskCategoryChoices" class="task-choice-group categories" role="group" aria-label="Categoría"></div><input id="taskCategory" type="hidden" value="">
+            </div><div class="form-group"><label>Repetición</label>
+              <select id="taskRepeat">
+                <option value="Ninguna">Sin repetición</option>
+                <option value="Diaria">Diaria</option>
+                <option value="Semanal">Semanal</option>
+                <option value="Mensual">Mensual</option>
+                <option value="Anual">Anual</option>
+              </select>
+            </div>
+
+            <button class="primary-button" type="submit">
+              + Crear tarea
+            </button><button type="button" id="taskCalendarOrigin" class="text-button task-event-origin" hidden></button><p id="taskCalendarError" role="alert" hidden></p><div class="task-editor-actions"><button type="button" class="text-button" data-close-entry="taskForm">Cancelar</button><button type="button" id="taskEditorDelete" class="text-button" hidden>Borrar tarea</button></div>
+
+          </form></dialog></section>
+
+
+      <!-- CASA -->
+      <section id="casa" class="view">
+
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">NUESTRO HOGAR</p>
+            <h2>Nuestra casa </h2>
+            <p>Todo lo que necesitamos para cuidar de nuestro hogar.</p>
+          </div>
+        </div>
+
+        <div id="sdInventory" class="panel"></div><div class="house-grid">
+
+          <div class="house-card house-green">
+            <div class="house-emoji"></div>
+            <h3>Mantenimiento</h3>
+            <p>Revisiones, reparaciones y tareas periódicas.</p>
+            <span>Próximamente</span>
+          </div>
+
+          <div class="house-card house-blue">
+            <div class="house-emoji"></div>
+            <h3>Inventario</h3>
+            <p>Electrodomésticos, muebles, garantías y manuales.</p>
+            <span>Próximamente</span>
+          </div>
+
+          <div class="house-card house-yellow">
+            <div class="house-emoji"></div>
+            <h3>Contactos</h3>
+            <p>Fontaneros, electricistas, seguros y comunidad.</p>
+            <span>Próximamente</span>
+          </div>
+
+          <div class="house-card house-pink">
+            <div class="house-emoji"></div>
+            <h3>Compras para casa</h3>
+            <p>Mobiliario, decoración y equipamiento pendiente.</p>
+            <button data-go="compra">Ir a la compra </button>
+          </div>
+
+        </div>
+
+        <div class="coming-soon">
+          <span></span>
+          <div>
+            <strong>Una casa bien organizada</strong>
+            <p>En la siguiente versión podremos guardar facturas,
+            garantías, fotografías y fechas de mantenimiento.</p>
+          </div>
+        </div>
+
+      </section>
+
+
+      <!-- COMPRA -->
+      <section id="compra" class="view">
+
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">LISTA COMPARTIDA</p>
+            <h2>La compra </h2>
+            <p>Añadimos lo que falta y nos repartimos las tareas.</p>
+          </div>
+        </div>
+
+        
+
+        <div class="panel">
+          <div class="panel-heading">
+            <div>
+              <h3>Productos pendientes</h3>
+              <p>Marca cada producto cuando lo hayas comprado.</p>
+            </div>
+            <span class="shopping-total" id="shoppingTotal">0 productos</span>
+          </div>
+
+          <div id="shoppingList" class="task-list"></div>
+
+          <div class="shopping-footer">
+            <span></span>
+            Los cambios se guardan en vuestro hogar compartido.
+          </div>
+        </div>
+
+      <button type="button" class="entry-fab" data-open-entry="shoppingForm" aria-label="Añadir producto"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><dialog class="entry-dialog" id="shoppingFormDialog" aria-labelledby="shoppingFormHeading"><div class="entry-dialog-head"><h3 id="shoppingFormHeading">Añadir producto</h3><button type="button" class="text-button" data-close-entry="shoppingForm">Cerrar</button></div><p class="entry-error" role="alert"></p><form id="shoppingForm"><p id="groceryPreview" class="grocery-preview" aria-live="polite"></p>
+
+            <div class="form-group">
+              <label>Producto</label>
+              <input
+                id="productName"
+                type="text"
+                placeholder="Ej. Leche, huevos, detergente..."
+                required
+              >
+            </div>
+
+            <div class="form-row">
+
+              <div class="form-group">
+                <label>Cantidad</label>
+                <input id="productQuantity" type="text" value="1 unidad">
+              </div>
+
+              <div class="form-group">
+                <label>¿Quién lo compra?</label>
+                <select id="productOwner">
+                  <option value="Dani">Dani</option>
+                  <option value="Marta">Marta</option>
+                  <option value="Ambos">Ambos</option>
+                </select>
+              </div>
+
+            </div>
+
+            <button class="primary-button" type="submit">
+              + Añadir producto
+            </button>
+
+          </form></dialog></section>
+
+<section id="deseos" class="view"></section>
+<section id="calendario" class="view"></section>
+    </main>
+  </div>
+
+  <!-- MENU INFERIOR PARA MOVILES -->
+  <nav class="mobile-nav">
+    <button class="nav-item active" data-section="inicio">
+      <svg class="nav-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 3l9 7v10H3z"/><path d="M9 20v-7h6v7"/></svg><small>Inicio</small>
+    </button>
+    <button class="nav-item" data-section="tareas">
+      <svg class="nav-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="m8 12 3 3 5-6"/></svg><small>Tareas</small>
+    </button>
+    <button class="nav-item" data-section="casa">
+      <svg class="nav-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-5-5z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg><small>Casa</small>
+    </button>
+    <button class="nav-item" data-section="compra">
+      <svg class="nav-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18l-2 12H5zM8 8l4-5 4 5"/></svg><small>Compra</small>
+    </button>
+  <button class="nav-item" data-section="deseos"><svg class="nav-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-8l-5-3V4a2 2 0 0 0-4 0v6l-5 3v8l5-3v2l2 2 2-2v-2z" transform="rotate(45 12 12) translate(2 0)"/></svg><small>Deseos</small></button><button class="nav-item" data-section="calendario"><svg class="nav-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2"/></svg><small>Agenda</small></button></nav>
+
+</div>
+
+<script>
+/* ==================================
+   SINDRAMAS - FUNCIONAMIENTO
+================================== */
+
+const TASK_KEY = "sindramas_tasks";
+const SHOP_KEY = "sindramas_shopping";
+
+function dateOffset(days) {
+  const d = new Date();
+  d.setDate(d.getDate() + days);
+  return localDateString(d);
+}
+
+function localDateString(d) {
+  const year = d.getFullYear();
+  const month = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+function loadData(key, fallback) {
+  try {
+    const saved = localStorage.getItem(key);
+    return saved ? JSON.parse(saved) : fallback;
+  } catch (error) {
+    return fallback;
+  }
+}
+
+let tasks = [], shopping = [];
+
+let activeOwner = "all";
+function setTaskOwner(owner){activeOwner=owner;document.querySelectorAll("[data-owner]").forEach(b=>{const selected=b.dataset.owner===owner;b.classList.toggle("active",selected);b.setAttribute("aria-pressed",String(selected))});renderTasks()}
+document.querySelectorAll("[data-owner]").forEach(b=>b.addEventListener("click",()=>setTaskOwner(b.dataset.owner)));
+
+
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
+}
+
+function todayString() {
+  return dateOffset(0);
+}
+
+function taskStatus(task) {
+  if (task.done) return "done";
+
+  const today = todayString();
+  const limit = dateOffset(7);
+
+  if (task.date < today) return "overdue";
+  if (task.date === today) return "today";
+  if (task.date <= limit) return "week";
+
+  return "later";
+}
+
+function statusLabel(status) {
+  const labels = {
+    overdue: "Vencida",
+    today: "Hoy",
+    week: "Próximamente",
+    later: "Más adelante",
+    done: "Completada"
+  };
+  return labels[status];
+}
+
+function dateLabel(date) {
+  const d = new Date(date + "T12:00:00");
+  return d.toLocaleDateString("es-ES", {
+    day: "numeric",
+    month: "short"
+  });
+}
+
+/* Keep shared editors outside hidden navigation sections. */
+for(const id of ["taskFormDialog","shoppingFormDialog"]){
+ const dialog=document.getElementById(id);
+ if(dialog)document.getElementById("appContent").append(dialog);
+}
+/* NAVEGACION */
+
+const sdScrollPositions=new Map();
+window.addEventListener('sd-context',()=>sdScrollPositions.clear());
+function showSection(section, motionOffset) {
+  const previous=document.querySelector('.view.active')?.id;
+  const nextView=document.getElementById(section);
+  const order=['inicio','tareas','casa','compra','deseos','calendario'];
+  if(previous===section){window.dispatchEvent(new CustomEvent("sd-section",{detail:section}));return;}
+  if(previous)sdScrollPositions.set(previous,window.scrollY);
+  document.querySelectorAll(".view").forEach(view => {
+    view.classList.toggle("active", view.id === section);
+  });
+
+  document.querySelectorAll(".nav-item").forEach(button => {
+    button.classList.toggle(
+      "active",
+      button.dataset.section === section
+    );
+  });
+
+  window.scrollTo({ top: sdScrollPositions.get(section)||0, behavior: "instant" });
+  document.querySelectorAll(".nav-item").forEach(b=>{if(b.dataset.section===section)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+  window.dispatchEvent(new CustomEvent("sd-section",{detail:section}));
+  if(previous&&nextView?.animate&&!matchMedia("(prefers-reduced-motion: reduce)").matches){nextView.getAnimations().forEach(a=>a.cancel());const direction=order.indexOf(section)>order.indexOf(previous)?1:-1;nextView.animate([{opacity:.86,transform:`translate3d(${motionOffset??direction*24}px,0,0)`},{opacity:1,transform:"translate3d(0,0,0)"}],{duration:280,easing:"cubic-bezier(.22,1,.36,1)"});}
+
+}
+
+document.querySelectorAll("[data-section]").forEach(button => {
+  button.addEventListener("click", () => {
+    showSection(button.dataset.section);
+  });
+});
+
+document.querySelectorAll("[data-go]").forEach(button => {
+  button.addEventListener("click", () => {
+    showSection(button.dataset.go);
+    if(button.classList.contains("light-button") && button.dataset.go==="tareas"){setTaskOwner("Yo");}
+  });
+});
+
+/* TAREAS */
+
+function taskHTML(task) {
+  const status = taskStatus(task);
+
+  return `
+    <div class="task-swipe" data-task-row="${task.id}"><div class="task-item ${task.done ? "is-done" : ""}">
+      <button class="check-button task-check-circle"
+        data-toggle-task="${task.id}"
+        aria-label="${task.done ? "Reabrir tarea" : "Completar tarea"}" aria-pressed="${task.done}">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>
+      </button>
+
+      <button type="button" class="task-information task-open" data-edit-task="${task.id}" aria-label="Editar ${escapeHTML(task.title)}">
+        <strong>${escapeHTML(task.title)}</strong>
+        <small>${escapeHTML(task.owner)} · ${dateLabel(task.date)}
+          · ${escapeHTML(task.repeat)}${task.category?" · "+escapeHTML(task.category):""}</small>
+        ${task.eventTitle?`<small class="task-event-origin">Calendario · ${escapeHTML(task.eventTitle)}</small>`:""}${task.tripTitle?`<small class="task-event-origin">Viaje: ${escapeHTML(task.tripTitle)}</small>`:""}
+      </button>
+
+      <span class="status ${status}">
+        ${statusLabel(status)}
+      </span>
+
+      
+    </div><button type="button" class="task-swipe-delete" data-delete-task="${task.id}" aria-label="Eliminar tarea" hidden>Eliminar</button></div>
+  `;
+}
+
+function taskPeriod(t){return t.date<todayString()?"overdue":t.date===todayString()?"today":t.date<=dateOffset(7)?"week":"later"}
+let editingTask=null;
+function prepareTask(t=null){editingTask=t?.id||null;const f=document.getElementById("taskForm");f.reset();document.getElementById("taskFormHeading").textContent=t?"Editar tarea":"Crear tarea";f.querySelector("[type=submit]").textContent=t?"Guardar cambios":"Crear tarea";document.getElementById("taskTitle").value=t?.title||"";document.getElementById("taskDate").value=t?.date||todayString();document.getElementById("taskRepeat").value=t?.repeat||"Ninguna";const owner=document.getElementById("taskOwner");owner.value=t?.assignedId||"Ambos";document.getElementById("taskCategory").value=t?.category||"";document.getElementById("taskEditorDelete").hidden=!t;const origin=document.getElementById("taskCalendarOrigin");origin.hidden=!t?.eventId;origin.textContent=t?.eventId?"Ir al evento del calendario: "+(t.eventTitle||"Ver evento"):"";origin.dataset.eventId=t?.eventId||"";document.getElementById("taskCalendarError").hidden=true;renderTaskChoices();}
+const taskCategories=["Hogar","Papeleo","Coche","Salud","Personal","Planes","Trabajo"];
+function renderTaskChoices(){const owner=document.getElementById("taskOwner"),category=document.getElementById("taskCategory");for(const [id,items,field] of [["taskOwnerChoices",Array.from(owner.options).map(o=>[o.value,o.text]),owner],["taskCategoryChoices",taskCategories.map(x=>[x,x]),category]]){const el=document.getElementById(id);el.replaceChildren();for(const [value,label] of items){const b=document.createElement("button");b.type="button";b.textContent=label;b.setAttribute("aria-pressed",String(field.value===value));b.onclick=()=>{field.value=field===category&&field.value===value?"":value;renderTaskChoices()};el.append(b)}}}
+document.getElementById("taskCalendarOrigin").onclick=async()=>{const b=document.getElementById("taskCalendarOrigin"),err=document.getElementById("taskCalendarError");b.disabled=true;err.hidden=true;try{await window.sdOpenCalendarEvent(b.dataset.eventId)}catch(e){err.textContent=e.message;err.hidden=false}finally{b.disabled=false}};
+document.getElementById("taskEditorDelete").onclick=async()=>{const id=editingTask;if(!id||!confirm("¿Borrar esta tarea definitivamente para ambos?"))return;if(await sdWrite("sd_tasks","delete",{},id)){document.getElementById("taskFormDialog").close();editingTask=null}};
+function renderTasks() {
+ const list=document.getElementById("tasksList");
+ const filtered=tasks.filter(t=>activeOwner==="all"||t.owner===activeOwner);
+ const groups=[["overdue","Vencidas"],["today","Hoy"],["week","Próximos 7 días"],["later","Más adelante"]];
+ list.innerHTML=groups.map(([kind,label])=>{
+ const items=filtered.filter(t=>taskPeriod(t)===kind).sort((a,b)=>a.date.localeCompare(b.date));
+ return '<section class="task-period"><h4 class="task-period-title '+kind+'">'+label+'</h4>'+(items.length?items.map(taskHTML).join(""):'<p class="task-period-empty">Sin tareas pendientes.</p>')+'</section>';
+ }).join("");
+
+ renderHome();
+}
+
+
+
+document.getElementById("taskForm").addEventListener("submit", async event => {
+ event.preventDefault();
+ const title = document.getElementById("taskTitle").value.trim();
+ const due_date = document.getElementById("taskDate").value;
+ const repeat_rule = repeatCodes[document.getElementById("taskRepeat").value];
+ if (!title || !due_date) return;
+ if(await sdWrite("sd_tasks",editingTask?"update":"insert",{title,due_date,repeat_rule,category:document.getElementById("taskCategory").value||null,...assignment("taskOwner")},editingTask)){
+ event.target.reset(); document.getElementById("taskDate").value=todayString(); document.getElementById("taskFormDialog").close();
+ }
+});
+/* COMPRA */
+
+const groceryRules=[["Fruta y verdura","manzana|platano|banana|pera|naranja|mandarina|limon|tomate|patata|cebolla|ajo|lechuga|zanahoria|calabacin|pimiento|brocoli|coliflor|aguacate|fresa|uva|pepino|espinaca|champiñon"],["Carne y pescado","pollo|pavo|ternera|cerdo|lomo|carne|salmon|merluza|atun|bacalao|sardina|gamba|jamon|chorizo|hamburguesa"],["Lácteos y huevos","leche|yogur|queso|huevo|kefir|mantequilla|nata"],["Panadería y cereales","pan|tostada|avena|muesli|cereal|harina|galleta"],["Despensa","arroz|pasta|macarron|espagueti|lenteja|garbanzo|alubia|aceite|sal|azucar|cafe|te|conserva|vinagre|especia"],["Congelados","congelado|helado"],["Bebidas","agua|zumo|refresco|cerveza|vino"],["Limpieza y hogar","detergente|lejia|lavavajillas|suavizante|papel|bayeta|estropajo|bolsa|limpiador"],["Higiene personal","champu|gel|dentifrico|desodorante|jabon|compresa"]];
+function groceryCategory(name){const n=String(name||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();if(/\b(congelad[oa]s?|helados?)\b/.test(n))return "Congelados";for(const [cat,words] of groceryRules){if(words.split("|").some(w=>new RegExp("(^|[^a-z])"+w+"(?:s|es)?([^a-z]|$)").test(n)))return cat}return "Otros"}
+function renderShopping() {
+  const list = document.getElementById("shoppingList");
+  const pending = shopping.filter(item => !item.done);
+  const completed = shopping.filter(item => item.done);
+
+  document.getElementById("shoppingTotal").textContent =
+    pending.length + " pendientes";
+
+  const items = [...pending, ...completed];
+
+  if (items.length === 0) {
+    list.innerHTML = `
+      <div class="empty-state">
+        <span></span>
+        <strong>¡Lista vacía!</strong>
+        <p>Añade lo que necesitéis comprar.</p>
+      </div>
+    `;
+    return;
+  }
+
+  list.innerHTML = [...groceryRules.map(x=>x[0]),"Otros"].map(cat=>{const group=items.filter(item=>groceryCategory(item.name)===cat);return group.length?'<h4 class="grocery-heading">'+escapeHTML(cat)+'</h4>'+group.map(item => `
+    <div class="task-swipe shopping-swipe"><div class="task-item ${item.done ? "is-done" : ""}">
+      <button class="check-button task-check-circle"
+        data-toggle-item="${item.id}"
+        aria-label="${item.done ? "Volver a pendientes" : "Marcar comprado"}" aria-pressed="${item.done}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>
+      </button>
+
+      <button type="button" class="task-information task-open" data-edit-item="${item.id}">
+        <strong>${escapeHTML(item.name)}</strong>
+        <small>${escapeHTML(item.quantity)} · ${escapeHTML(item.owner)}</small>
+      </button>
+
+      <span class="status ${item.done ? "done" : "today"}">
+        ${item.done ? "Comprado" : "Pendiente"}
+      </span>
+
+      </div><button type="button" class="task-swipe-delete" data-delete-item="${item.id}" aria-label="Eliminar producto" hidden>Eliminar</button></div>
+  `).join(""):""}).join("");
+}
+
+function previewGrocery(){const n=document.getElementById("productName").value;document.getElementById("groceryPreview").textContent=n.trim()?"Categoría automática: "+groceryCategory(n):""}document.getElementById("productName").addEventListener("input",previewGrocery);
+let editingItem=null;
+function prepareShopping(item=null){editingItem=item?.id||null;const f=document.getElementById("shoppingForm");f.reset();document.getElementById("shoppingFormHeading").textContent=item?"Editar producto":"Añadir producto";f.querySelector("[type=submit]").textContent=item?"Guardar cambios":"Añadir producto";document.getElementById("productName").value=item?.name||"";document.getElementById("productQuantity").value=item?.quantity||"";document.getElementById("productOwner").value=item?.assignedId||"Ambos";previewGrocery();}
+document.getElementById("shoppingForm").addEventListener("submit", async event => {
+ event.preventDefault();
+ const name=document.getElementById("productName").value.trim();
+ const quantity=document.getElementById("productQuantity").value.trim()||"1 unidad";
+ if(name && await sdWrite("sd_shopping_items",editingItem?"update":"insert",{name,quantity,...assignment("productOwner")},editingItem)){event.target.reset();document.getElementById("shoppingFormDialog").close();}
+});
+document.querySelectorAll("[data-open-entry]").forEach(b=>b.onclick=()=>{if(b.dataset.openEntry==="taskForm")prepareTask();else if(b.dataset.openEntry==="shoppingForm")prepareShopping();const d=document.getElementById(b.dataset.openEntry+"Dialog");d.querySelector(".entry-error").textContent="";d.showModal()});
+document.querySelectorAll("[data-close-entry]").forEach(b=>b.onclick=()=>document.getElementById(b.dataset.closeEntry+"Dialog").close());
+document.querySelectorAll(".entry-dialog form").forEach(f=>f.addEventListener("submit",()=>{const d=f.closest("dialog");d.querySelector(".entry-error").textContent="";setTimeout(()=>{if(d.open && document.getElementById("sdStatus").textContent)d.querySelector(".entry-error").textContent=document.getElementById("sdStatus").textContent},1000)}));
+/* CLICS EN LISTADOS */
+
+document.addEventListener("click", async event => {
+ const product=event.target.closest("[data-edit-item]");if(product){if(Date.now()<ignoreTaskTapUntil)return;const item=shopping.find(x=>x.id===product.dataset.editItem);if(item){prepareShopping(item);const d=document.getElementById("shoppingFormDialog");d.querySelector(".entry-error").textContent="";d.showModal()}return;}
+ const edit=event.target.closest("[data-edit-task]");if(edit){if(Date.now()<ignoreTaskTapUntil)return;const t=tasks.find(x=>x.id===edit.dataset.editTask);if(t){prepareTask(t);document.getElementById("taskFormDialog").querySelector(".entry-error").textContent="";document.getElementById("taskFormDialog").showModal()}return;}
+ for(const [attr,table,rows,del] of [["toggle-task","sd_tasks",tasks,false],["toggle-item","sd_shopping_items",shopping,false],["delete-task","sd_tasks",tasks,true],["delete-item","sd_shopping_items",shopping,true]]){
+ const b=event.target.closest("[data-"+attr+"]"); if(!b) continue;
+ const id=b.getAttribute("data-"+attr), row=rows.find(x=>x.id===id);
+ if(!row) return;
+ if(!del && Date.now()<ignoreTaskTapUntil)return;
+ if(del && !confirm("¿Eliminar este elemento para ambos?")) return;
+ if(del)document.querySelectorAll(".swipe-open").forEach(closeSwipe);await sdWrite(table,del?"delete":"update",{is_done:!row.done},id); return;
+ }
+});
+/* Horizontal row swipe, separate from tab navigation */
+let swipe=null,ignoreTaskTapUntil=0;
+function closeSwipe(row){row.classList.remove("swipe-open");const b=row.querySelector(".task-swipe-delete");if(b)b.hidden=true}
+function resetSwipe(){if(swipe){const item=swipe.row.querySelector(".task-item");if(item){item.style.removeProperty("transform");item.style.removeProperty("transition")}if(!swipe.row.classList.contains("swipe-open"))closeSwipe(swipe.row)}swipe=null}
+document.addEventListener("touchstart",e=>{resetSwipe();const row=e.target.closest(".task-swipe");if(!row||e.target.closest(".task-swipe-delete")||e.touches.length!==1)return;const t=e.touches[0];swipe={row,x:t.clientX,y:t.clientY,open:row.classList.contains("swipe-open"),locked:false};},{passive:true});
+document.addEventListener("touchmove",e=>{if(!swipe)return;const t=e.touches[0];if(e.touches.length!==1||!swipe.row.isConnected){resetSwipe();return}const dx=t.clientX-swipe.x,dy=t.clientY-swipe.y;if(!swipe.locked){if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)){resetSwipe();return}if(Math.abs(dx)<12||Math.abs(dx)<Math.abs(dy)*1.5)return;swipe.locked=true;document.querySelectorAll(".swipe-open").forEach(r=>{if(r!==swipe.row)closeSwipe(r)})}if(e.cancelable)e.preventDefault();const item=swipe.row.querySelector(".task-item"),b=swipe.row.querySelector(".task-swipe-delete");if(!item||!b)return;b.hidden=false;item.style.transition="none";item.style.transform="translateX("+Math.max(-88,Math.min(0,(swipe.open?-88:0)+dx))+"px)";},{passive:false});
+document.addEventListener("touchend",e=>{if(!swipe)return;const {row,x,locked,open}=swipe;const dx=(e.changedTouches[0]?.clientX??x)-x;if(locked){ignoreTaskTapUntil=Date.now()+450;const b=row.querySelector(".task-swipe-delete");if(b&&((dx<-35)||(open&&dx<35))){row.classList.add("swipe-open");b.hidden=false}else closeSwipe(row)}resetSwipe()},{passive:true});
+document.addEventListener("touchcancel",resetSwipe,{passive:true});
+document.addEventListener("keydown",e=>{const row=e.target.closest(".task-swipe"),b=row?.querySelector(".task-swipe-delete");if(!b)return;if(e.key==="ArrowLeft"){e.preventDefault();document.querySelectorAll(".swipe-open").forEach(closeSwipe);b.hidden=false;row.classList.add("swipe-open");b.focus()}else if(e.key==="ArrowRight"||e.key==="Escape"){closeSwipe(row);row.querySelector(".task-open")?.focus()}});
+document.addEventListener("click",e=>{if(!e.target.closest(".task-swipe"))document.querySelectorAll(".swipe-open").forEach(closeSwipe)});
+/* DASHBOARD */
+
+function renderHome() {
+  const overdue = tasks.filter(task => taskStatus(task) === "overdue");
+  const today = tasks.filter(task => taskStatus(task) === "today");
+  const pendingShopping = shopping.filter(item => !item.done);
+  const completed = tasks.filter(task => task.done);
+
+  document.getElementById("overdueCount").textContent = overdue.length;
+  document.getElementById("todayCount").textContent = today.length;
+  document.getElementById("shoppingCount").textContent = pendingShopping.length;
+  document.getElementById("completedCount").textContent = completed.length;
+
+  const preview = document.getElementById("homeTasks");
+
+  const sortByDate = (a,b) => a.date.localeCompare(b.date);
+  const upcoming = tasks.filter(task => !task.done && task.date > todayString() && task.date <= dateOffset(3));
+  const groups = [
+    ["Vencidas", "overdue", tasks.filter(t=>taskPeriod(t)==="overdue")],
+    ["Hoy", "today", tasks.filter(t=>taskPeriod(t)==="today")],
+    ["Próximos 3 días", "upcoming", tasks.filter(t=>t.date>todayString()&&t.date<=dateOffset(3))]
+  ];
+  preview.innerHTML = groups.filter(([, , items]) => items.length).map(([label, kind, items]) =>
+    '<div class="home-task-group"><h4 class="home-task-heading '+kind+'">'+label+' <span>'+items.length+'</span></h4>'+items.slice().sort(sortByDate).map(taskHTML).join("")+'</div>'
+  ).join("") || '<div class="empty-state"><strong>No tenéis tareas vencidas ni previstas para hoy o los próximos 3 días.</strong></div>';
+}
+
+function renderAll() {
+  renderTasks();
+  renderShopping();
+  renderHome();
+}
+
+/* FECHA Y ARRANQUE */
+
+const now = new Date();
+
+document.getElementById("currentDate").textContent =
+  now.toLocaleDateString("es-ES", {
+    weekday: "long",
+    day: "numeric",
+    month: "long"
+  });
+
+document.getElementById("taskDate").value = todayString();
+
+renderAll();
+
+</script>
+
+
+<script src="../../cloud.js?v=13"></script>
+<script src="../../calendar.js?v=18"></script>
+
+<script src="../../wishes.js?v=15"></script><script src="../../sheets.js?v=4"></script><script src="../../tab-swipe.js?v=3"></script><script src="../../inventory.js?v=1"></script>
+<script src="../demo.js"></script></body>
+</html>
