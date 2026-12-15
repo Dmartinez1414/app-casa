@@ -40,4 +40,5 @@ else{const t=(await rows("sd_trips")).find(x=>x.id===trip);if(!t){trip=null;load
 }catch(e){status(e.message)}finally{loading=false;if(renderQueued){renderQueued=false;queueMicrotask(render)}}}
 window.addEventListener("sd-tasks-refreshed",()=>{if(root.classList.contains("active")&&trip&&!document.querySelector("dialog[open]")){const panel=root.querySelector("[data-trip-kind=checklist]");if(panel){const key=JSON.stringify(tasks.filter(t=>t.tripId===trip));if(panel.dataset.taskSnapshot!==key){panel.dataset.taskSnapshot=key;render()}}}});
 window.addEventListener("sd-section",e=>{if(e.detail==="deseos"&&!document.querySelector("dialog.sd-travel-sheet[open]")){travel=false;trip=null;render()}});window.addEventListener("sd-context",()=>{if(ctx!==sdContext){document.querySelectorAll("dialog.sd-travel-sheet").forEach(d=>{if(d.open)d.close();d.remove()});ctx=sdContext;trip=null;travel=false;root.replaceChildren();if(ctx&&root.classList.contains("active"))render()}});
+window.addEventListener("sd-remote-changed",()=>{if(sdContext&&document.getElementById("deseos").classList.contains("active")&&!document.querySelector("dialog[open]"))render()});
 })();
