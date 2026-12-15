@@ -2,7 +2,7 @@
 const selector='dialog.entry-dialog,dialog#calDialog';
 const snapshots=new WeakMap();
 const reduced=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
-function snapshot(d){return Array.from(d.querySelectorAll('input,select,textarea')).map(x=>[x.value,x.checked,x.files?.length||0]).concat(Array.from(d.querySelectorAll('[aria-pressed]')).map(x=>x.getAttribute('aria-pressed'))).map(x=>JSON.stringify(x)).join('|')}
+function snapshot(d){return Array.from(d.querySelectorAll('input,select,textarea')).map(x=>[x.value,x.checked,x.files?.length||0]).concat(Array.from(d.querySelectorAll('[aria-pressed]')).filter(x=>!x.closest('.v51-choices')).map(x=>x.getAttribute('aria-pressed'))).map(x=>JSON.stringify(x)).join('|')}
 function prepare(d){if(!d.matches(selector)||!d.open||d.querySelector('.sheet-grip'))return;const grip=document.createElement('button');grip.type='button';grip.className='sheet-grip';grip.setAttribute('aria-label','Cerrar ventana');d.prepend(grip);snapshots.set(d,snapshot(d));let start=null,dy=0;
 function settle(){const offset=dy;d.classList.remove('sheet-dragging');d.style.removeProperty('transform');if(offset>0&&d.open&&d.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.animate([{transform:'translateY('+offset+'px)'},{transform:'translateY(0)'}],{duration:260,easing:'cubic-bezier(.22,1,.36,1)'});}
 function dismiss(){if(!d.open||d.querySelector('button[type=submit]:disabled,.primary-button:disabled'))return;if(!d.classList.contains('sd-travel-sheet')&&snapshot(d)!==snapshots.get(d)&&!confirm('¿Descartar los cambios sin guardar?'))return;if(d.dispatchEvent(new Event('cancel',{cancelable:true}))&&d.open)d.close()}
