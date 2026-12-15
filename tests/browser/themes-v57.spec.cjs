@@ -53,7 +53,7 @@ test("theme contrast on actual component surfaces",async({page})=>{
  await page.route("**/*",r=>new URL(r.request().url()).origin==="http://127.0.0.1:8765"?r.continue():r.abort());
  await page.goto("/");
  await page.evaluate(()=>{document.getElementById("authScreen").hidden=true;document.getElementById("appContent").hidden=false;});
- for(const palette of ["original","sage","ocean","rose"])for(const mode of ["light","dark"]){
+ for(const palette of ["original","sage","sand","ocean","graphite","terracotta"])for(const mode of ["light","dark"]){
  const results=await page.evaluate(({palette,mode})=>{
  document.documentElement.dataset.sdPalette=palette;document.documentElement.dataset.sdMode=mode;
  const host=document.createElement("div");host.className="panel";host.innerHTML='<div class="v51-choices"><button aria-pressed="true">Opción</button></div><div class="saving-progress">Ahorro</div><div class="task-item"><div class="task-information"><small>Fecha</small></div></div>';document.body.append(host);
