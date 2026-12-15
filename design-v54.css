@@ -1,0 +1,34 @@
+/* V54: semantic component tokens, preserving the existing palette. */
+:root {
+ --sd-control-height:44px;
+ --sd-field-radius:14px;
+ --sd-choice-radius:12px;
+ --sd-sheet-radius:24px;
+ --sd-sheet-gap:12px;
+ --sd-sheet-gutter:16px;
+ --sd-field-size:16px;
+ --sd-sheet-backdrop:rgba(30,40,34,.45);
+ --sd-focus-ring:rgba(82,107,88,.35);
+}
+
+/* Shared form and sheet primitives; no changes to dialog behavior. */
+.entry-dialog input:not([type=hidden]):not([type=checkbox]):not([type=radio]), .entry-dialog select, .entry-dialog textarea,
+#calDialog input:not([type=hidden]):not([type=checkbox]):not([type=radio]), #calDialog select, #calDialog textarea {
+ min-width:0; max-width:100%; box-sizing:border-box;
+ border-radius:var(--sd-field-radius); font-size:var(--sd-field-size);
+ min-height:var(--sd-control-height);
+}
+.entry-dialog button, #calDialog button { min-height:var(--sd-control-height); }
+.entry-dialog .entry-dialog-head, #calDialog .entry-dialog-head {
+ position:sticky; top:0; background:var(--surface); gap:var(--sd-sheet-gap);
+}
+.entry-dialog .entry-dialog-head h3, #calDialog .entry-dialog-head h3 { min-width:0; overflow-wrap:anywhere; }
+.entry-dialog .entry-dialog-head button { flex-shrink:0; }
+.entry-dialog .cal-form { gap:var(--sd-sheet-gap); }
+.entry-dialog button:focus-visible, .entry-dialog input:focus-visible, .entry-dialog select:focus-visible, .entry-dialog textarea:focus-visible,
+#calDialog button:focus-visible, #calDialog input:focus-visible, #calDialog select:focus-visible, #calDialog textarea:focus-visible {
+ outline:3px solid var(--sd-focus-ring); outline-offset:2px;
+}
+@media(max-width:700px){
+ .entry-dialog,#calDialog {border-radius:var(--sd-sheet-radius) var(--sd-sheet-radius) 0 0;}
+}
