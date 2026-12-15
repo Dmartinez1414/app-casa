@@ -9,3 +9,20 @@
  .mobile-nav button:active .v48-dock-icon {transform:none;}
  .v50-dock-indicator {transition:none!important;}
 }
+
+/* Consistent interaction feedback without altering form submission. */
+@media(max-width:700px){
+ dialog.entry-dialog[open],dialog#calDialog[open]{max-height:calc(var(--sd-visible-height,100dvh) - 12px);overscroll-behavior-y:contain;scroll-padding-block:64px 24px;}
+ dialog.entry-dialog .sheet-grip,dialog#calDialog .sheet-grip{min-height:44px;touch-action:none;}
+ .mobile-nav .nav-item{min-height:44px;min-width:0;}
+ .entry-dialog .entry-dialog-head{z-index:4;}
+ .entry-dialog input,.entry-dialog textarea,.entry-dialog select{scroll-margin-block:64px 24px;}
+ .entry-dialog button:disabled{cursor:default;opacity:.65;}
+}
+@media(prefers-reduced-motion:no-preference){
+ .mobile-nav .v48-dock-icon{transition:transform 120ms ease-out;}
+ .entry-dialog button:not(.sheet-grip):active:not(:disabled){filter:brightness(.96);}
+}
+@media(prefers-reduced-motion:reduce){
+ dialog.entry-dialog,dialog#calDialog,.view,.sheet-grip{animation:none!important;transition:none!important;}
+}
