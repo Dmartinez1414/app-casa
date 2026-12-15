@@ -1652,3 +1652,5 @@ input:not([type=checkbox]),select,textarea{font-size:16px!important;max-width:10
 #calAdd.cal-add-plan{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;width:auto;max-width:100%;padding:10px 16px;border:0;border-radius:14px;background:#526b58;color:white;font-size:14px;font-weight:600;white-space:nowrap;flex-shrink:0}#calAdd.cal-add-plan svg{width:18px;height:18px;flex:none}#calAdd.cal-add-plan span{padding:0;margin:0;line-height:1.3}
 
 .task-swipe>.task-item{background:var(--surface,#fff);touch-action:pan-y}.task-swipe-delete{z-index:0;touch-action:manipulation}.task-swipe.swipe-open>.task-item{transform:translateX(-88px)}
+
+#calDayDialog{padding:24px 16px;box-sizing:border-box}#calDayDialog .entry-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}#calDayDialog .entry-dialog-head h3{margin:0;text-transform:capitalize;min-width:0}#calDayDialog .cal-day-menu{margin-top:24px}#calDayDialog #calEvents{display:grid;gap:10px}#calDayDialog #calDayClose{min-height:44px;flex-shrink:0}
