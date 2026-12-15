@@ -37,3 +37,6 @@ jobs:
           assert '.mobile-nav .nav-item > .v48-dock-icon{display:grid!important' in css
           print('Syntax, PWA assets and native component markup OK')
           PY
+
+      - name: Test shared task state
+        run: node --test tests/core-state.test.cjs

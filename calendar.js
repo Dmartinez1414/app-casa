@@ -13,7 +13,7 @@ root.innerHTML=`<div class="page-heading"><div><p class="eyebrow">VUESTRO TIEMPO
 const status=s=>$("calStatus").textContent=s;
 window.sdRenderCalendarTasks=()=>{if(context===sdContext&&sdContext)render()};
 function render(){
- const visibleEvents=events.filter(e=>!e.taskId).concat(tasks.filter(t=>!t.done&&t.date&&t.date!=="9999-12-31").map(t=>({id:t.id,taskId:t.id,title:t.title,day:t.date,participant:Array.from($("taskOwner").options).find(o=>o.value===(t.assignedId||"Ambos"))?.text||"Ambos",category:"Tareas",notes:t.tripTitle?"Preparativo · "+t.tripTitle:t.eventTitle?"Tarea · "+t.eventTitle:"Fecha límite"})));
+ const visibleEvents=SDCore.mergeAgenda(events,tasks,t=>Array.from($("taskOwner").options).find(o=>o.value===(t.assignedId||"Ambos"))?.text||"Ambos");
  $("calMonth").textContent=date(month+"-01").toLocaleDateString("es-ES",{month:"long",year:"numeric"});
  $("calDay").textContent=label(selected);
  const first=month+"-01", start=add(first,-((date(first).getDay()+6)%7));
