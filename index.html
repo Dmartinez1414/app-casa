@@ -778,7 +778,7 @@ function renderShopping() {
   }
 
   list.innerHTML = [...groceryRules.map(x=>x[0]),"Otros"].map(cat=>{const group=items.filter(item=>groceryCategory(item.name)===cat);return group.length?'<h4 class="grocery-heading">'+escapeHTML(cat)+'</h4>'+group.map(item => `
-    <div class="task-item ${item.done ? "is-done" : ""}">
+    <div class="task-swipe shopping-swipe"><div class="task-item ${item.done ? "is-done" : ""}">
       <button class="check-button task-check-circle"
         data-toggle-item="${item.id}"
         aria-label="${item.done ? "Volver a pendientes" : "Marcar comprado"}" aria-pressed="${item.done}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>
@@ -793,10 +793,7 @@ function renderShopping() {
         ${item.done ? "Comprado" : "Pendiente"}
       </span>
 
-      <button class="delete-button"
-        data-delete-item="${item.id}"
-        aria-label="Eliminar producto">Eliminar</button>
-    </div>
+      </div><button type="button" class="task-swipe-delete" data-delete-item="${item.id}" aria-label="Eliminar producto" hidden>Eliminar</button></div>
   `).join(""):""}).join("");
 }
 
@@ -815,20 +812,21 @@ document.querySelectorAll(".entry-dialog form").forEach(f=>f.addEventListener("s
 /* CLICS EN LISTADOS */
 
 document.addEventListener("click", async event => {
- const product=event.target.closest("[data-edit-item]");if(product){const item=shopping.find(x=>x.id===product.dataset.editItem);if(item){prepareShopping(item);const d=document.getElementById("shoppingFormDialog");d.querySelector(".entry-error").textContent="";d.showModal()}return;}
+ const product=event.target.closest("[data-edit-item]");if(product){if(Date.now()<ignoreTaskTapUntil)return;const item=shopping.find(x=>x.id===product.dataset.editItem);if(item){prepareShopping(item);const d=document.getElementById("shoppingFormDialog");d.querySelector(".entry-error").textContent="";d.showModal()}return;}
  const edit=event.target.closest("[data-edit-task]");if(edit){if(Date.now()<ignoreTaskTapUntil)return;const t=tasks.find(x=>x.id===edit.dataset.editTask);if(t){prepareTask(t);document.getElementById("taskFormDialog").querySelector(".entry-error").textContent="";document.getElementById("taskFormDialog").showModal()}return;}
  for(const [attr,table,rows,del] of [["toggle-task","sd_tasks",tasks,false],["toggle-item","sd_shopping_items",shopping,false],["delete-task","sd_tasks",tasks,true],["delete-item","sd_shopping_items",shopping,true]]){
  const b=event.target.closest("[data-"+attr+"]"); if(!b) continue;
  const id=b.getAttribute("data-"+attr), row=rows.find(x=>x.id===id);
  if(!row || (attr==="delete-task"&&!row.done)) return;
+ if(!del && Date.now()<ignoreTaskTapUntil)return;
  if(del && !confirm("¿Eliminar este elemento para ambos?")) return;
  await sdWrite(table,del?"delete":"update",{is_done:!row.done},id); return;
  }
 });
-/* Swipe left to reveal delete, only for completed tasks */
+/* Swipe left to reveal delete: all shopping products and completed tasks */
 let swipe=null,ignoreTaskTapUntil=0;
 function closeSwipe(row){row.classList.remove("swipe-open");const b=row.querySelector(".task-swipe-delete");if(b)b.hidden=true}
-document.addEventListener("touchstart",e=>{const row=e.target.closest(".task-swipe");if(!row||!row.querySelector(".is-done")||e.touches.length!==1){swipe=null;return}const t=e.touches[0];swipe={row,x:t.clientX,y:t.clientY};},{passive:true});
+document.addEventListener("touchstart",e=>{const row=e.target.closest(".task-swipe");if(!row||(!row.classList.contains("shopping-swipe")&&!row.querySelector(".is-done"))||e.touches.length!==1){swipe=null;return}const t=e.touches[0];swipe={row,x:t.clientX,y:t.clientY};},{passive:true});
 document.addEventListener("touchend",e=>{if(!swipe)return;const {row,x,y}=swipe;swipe=null;const t=e.changedTouches[0];if(!t||!row.isConnected)return;const dx=t.clientX-x,dy=t.clientY-y;if(Math.abs(dx)<55||Math.abs(dx)<Math.abs(dy)*1.5)return;ignoreTaskTapUntil=Date.now()+450;document.querySelectorAll(".swipe-open").forEach(closeSwipe);if(dx<0){const b=row.querySelector(".task-swipe-delete");if(b){b.hidden=false;row.classList.add("swipe-open")}}},{passive:true});
 document.addEventListener("touchcancel",()=>swipe=null,{passive:true});
 document.addEventListener("keydown",e=>{const row=e.target.closest(".task-swipe");if(row&&e.key==="ArrowLeft"&&row.querySelector(".task-swipe-delete")){e.preventDefault();row.querySelector(".task-swipe-delete").hidden=false;row.classList.add("swipe-open");row.querySelector(".task-swipe-delete").focus()}});
