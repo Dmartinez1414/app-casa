@@ -711,7 +711,7 @@ function taskHTML(task) {
         <strong>${escapeHTML(task.title)}</strong>
         <small>${escapeHTML(task.owner)} · ${dateLabel(task.date)}
           · ${escapeHTML(task.repeat)}${task.category?" · "+escapeHTML(task.category):""}</small>
-        ${task.eventTitle?`<small class="task-event-origin">Plan: ${escapeHTML(task.eventTitle)}</small>`:""}
+        ${task.eventTitle?`<small class="task-event-origin">Plan: ${escapeHTML(task.eventTitle)}</small>`:""}${task.tripTitle?`<small class="task-event-origin">Viaje: ${escapeHTML(task.tripTitle)}</small>`:""}
       </button>
 
       <span class="status ${status}">
@@ -882,8 +882,8 @@ renderAll();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.105.0"></script>
 <script src="supabase-config.js?v=1"></script>
-<script src="cloud.js?v=10"></script>
-<script src="calendar.js?v=9"></script><script src="auth.js?v=5"></script>
+<script src="cloud.js?v=11"></script>
+<script src="calendar.js?v=10"></script><script src="auth.js?v=5"></script>
 <script>if("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js?v=2",{updateViaCache:"none"}).catch(console.error);</script>
-<script src="wishes.js?v=10"></script><script src="sheets.js?v=2"></script><script src="tab-swipe.js?v=2"></script></body>
+<script src="wishes.js?v=11"></script><script src="sheets.js?v=2"></script><script src="tab-swipe.js?v=2"></script></body>
 </html>
