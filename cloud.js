@@ -23,13 +23,14 @@ async function sdWrite(table,action,data,id){
  const ctx=sdContext;if(!ctx||sdBusy){sdStatus("Espera a que termine la sincronización.");return false;}
  sdBusy=true;
  try{
+ let backup=null;if(action==="delete"&&["sd_tasks","sd_shopping_items"].includes(table)){const old=await ctx.sb.from(table).select("*").eq("id",id).eq("household_id",ctx.home).single();if(old.error)throw old.error;backup=old.data;}
  let q=ctx.sb.from(table);
  if(action==="insert")q=q.insert({...data,household_id:ctx.home,created_by:ctx.user});
  else if(action==="update")q=q.update(data).eq("id",id).eq("household_id",ctx.home);
  else q=q.delete().eq("id",id).eq("household_id",ctx.home);
  const res=await q.select("id");if(res.error)throw res.error;
  if(!res.data.length)throw Error("No se ha modificado el elemento");
- if(ctx!==sdContext)return false;sdLastSnapshot="";if(ctx!==sdContext)return false;await sdRefresh();return ctx===sdContext;
+ if(ctx!==sdContext)return false;if(backup)sdUndo(ctx,table,backup);sdLastSnapshot="";if(ctx!==sdContext)return false;await sdRefresh();return ctx===sdContext;
  }catch(e){sdStatus("No se ha guardado: "+e.message);return false;}finally{sdBusy=false;}
 }
 window.sdDisconnect=()=>{clearInterval(sdTimer);sdContext=null;window.dispatchEvent(new Event("sd-context"));sdLastSnapshot="";sdPlanSnapshot="";sdPendingRefresh=false;document.querySelectorAll("dialog[open]").forEach(d=>d.close());tasks=[];shopping=[];renderAll();document.getElementById("homePlans").textContent="Cargando agenda…";sdStatus("");};
@@ -61,8 +62,8 @@ async function sdHomePlans(ctx){
  const el=document.getElementById("homePlans");
  const start=todayString(), endDate=new Date();endDate.setDate(endDate.getDate()+6);
  try{
- const {data,error}=await ctx.sb.from("sd_calendar_events").select("day,title,event_time,participant,category").eq("household_id",ctx.home).gte("day",start).lte("day",localDateString(endDate)).order("day").order("event_time",{nullsFirst:true});
- if(ctx!==sdContext)return;if(error)throw error;
+ const data=await sdAgenda(ctx,start,localDateString(endDate));
+ if(ctx!==sdContext)return;
  const snapshot=JSON.stringify([start,data]);if(snapshot===sdPlanSnapshot)return;sdPlanSnapshot=snapshot;el.replaceChildren();
  if(!data.length){el.textContent="No tenéis planes previstos para los próximos 7 días.";return;}
  for(const ev of data){const row=document.createElement("div");row.className="cal-event";row.style.borderLeftColor="#b49b85";const title=document.createElement("strong");title.textContent=ev.title;const detail=document.createElement("p");detail.style.fontSize="14px";detail.textContent=[ev.day===start?"Hoy":new Date(ev.day+"T12:00:00").toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"short"}),ev.event_time?.slice(0,5),ev.participant,ev.category].filter(Boolean).join(" · ");row.append(title,detail);el.append(row);}
@@ -72,3 +73,6 @@ async function sdHomePlans(ctx){
 document.addEventListener("close",()=>{if(sdContext)sdRefresh()},true);
 
 window.addEventListener("sd-section",()=>sdRefresh());
+
+function sdUndo(ctx,table,row){const box=document.createElement("div");box.setAttribute("role","status");box.style.cssText="position:fixed;bottom:calc(90px + env(safe-area-inset-bottom));left:16px;right:16px;z-index:9999;background:#405846;color:white;padding:14px;border-radius:14px;display:flex;justify-content:space-between;align-items:center";box.append(document.createTextNode("Elemento eliminado"));const b=document.createElement("button");b.type="button";b.textContent="Deshacer";b.style.cssText="color:white;background:transparent;border:0;font-weight:bold;min-height:44px";box.append(b);document.body.append(box);const clear=()=>{clearTimeout(timer);box.remove();window.removeEventListener("sd-context",clear)};const timer=setTimeout(clear,10000);window.addEventListener("sd-context",clear);b.onclick=async()=>{if(ctx!==sdContext)return clear();b.disabled=true;const {error}=await ctx.sb.from(table).insert(row);if(error){sdStatus("No se pudo recuperar: "+error.message);b.disabled=false;return}clear();sdLastSnapshot="";await sdRefresh()}}
+async function sdAgenda(ctx,start,end){const [a,b,c]=await Promise.all([ctx.sb.from("sd_calendar_events").select("id,day,title,event_time,participant,category,notes,annual").eq("household_id",ctx.home).or("annual.eq.true,and(day.gte."+start+",day.lte."+end+")"),ctx.sb.from("sd_trips").select("id,destination,start_day,end_day").eq("household_id",ctx.home).or("and(start_day.gte."+start+",start_day.lte."+end+"),and(end_day.gte."+start+",end_day.lte."+end+")"),ctx.sb.from("sd_trip_items").select("id,title,kind,start_at,end_at").eq("household_id",ctx.home).in("kind",["transport","stay","booking","itinerary"]).or("and(start_at.gte."+start+"T00:00:00,start_at.lt."+end+"T23:59:59),and(end_at.gte."+start+"T00:00:00,end_at.lt."+end+"T23:59:59)")]);if(a.error||b.error||c.error)throw a.error||b.error||c.error;const out=[];const inside=d=>d&&d>=start&&d<=end;for(const e of a.data){if(!e.annual){if(inside(e.day))out.push(e);continue}for(let y=Number(start.slice(0,4));y<=Number(end.slice(0,4));y++){let day=y+e.day.slice(4);if(day.endsWith("-02-29")&&new Date(y,1,29).getMonth()!==1)day=y+"-02-28";if(inside(day)&&day>=e.day)out.push({...e,day,originalDay:e.day})}}const push=(id,title,d,time)=>{if(inside(d))out.push({id,title,day:d,event_time:time,participant:"Ambos",category:"Viajes",virtual:true,notes:"Gestionar desde Deseos · Viajes"})};for(const t of b.data){push(t.id+"-start","Viaje: "+t.destination,t.start_day);if(t.end_day!==t.start_day)push(t.id+"-end","Regreso: "+t.destination,t.end_day)}for(const x of c.data){push(x.id+"-start",x.title,x.start_at?.slice(0,10),x.start_at?.slice(11,16));if(x.end_at&&x.end_at.slice(0,10)!==x.start_at?.slice(0,10))push(x.id+"-end","Fin: "+x.title,x.end_at.slice(0,10),x.end_at.slice(11,16))}return out.sort((a,b)=>a.day.localeCompare(b.day)||(a.event_time||"").localeCompare(b.event_time||"")||a.id.localeCompare(b.id))}
