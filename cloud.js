@@ -14,7 +14,7 @@ async function sdRefresh(){
  if(t.error||s.error)throw t.error||s.error;
  tasks=t.data.map(x=>({id:x.id,title:x.title,tripId:x.trip_id,tripTitle:x.sd_trips?.destination||"",eventId:x.calendar_event_id,eventTitle:x.calendar_event_id?(x.sd_calendar_events?.title||x.description?.replace(/^Evento: /,"")||""):"",owner:sdOwner(x,ctx),assignedId:x.assigned_to_user_id,category:x.category,date:x.due_date||"9999-12-31",repeat:repeatLabels[x.repeat_rule]||"Ninguna",done:x.is_done}));
  shopping=s.data.map(x=>({id:x.id,name:x.name,quantity:x.quantity,assignedId:x.assigned_to_user_id,owner:sdOwner(x,ctx),done:x.is_done}));
- const snapshot=JSON.stringify([todayString(),tasks,shopping]);if(snapshot!==sdLastSnapshot&&!document.querySelector(".swipe-open")){sdLastSnapshot=snapshot;renderAll()}sdStatus("");
+ const snapshot=JSON.stringify([todayString(),tasks,shopping]);if(snapshot!==sdLastSnapshot&&!document.querySelector(".swipe-open")){sdLastSnapshot=snapshot;renderAll();window.dispatchEvent(new Event("sd-tasks-refreshed"))}sdStatus("");
  if(document.querySelector(".view.active")?.id==="inicio")await sdHomePlans(ctx);
  }catch(e){if(ctx===sdContext)sdStatus("Sin conexión o error de sincronización. Se reintentará.");}
  finally{sdLoading=false;if(sdPendingRefresh){sdPendingRefresh=false;queueMicrotask(sdRefresh);}}

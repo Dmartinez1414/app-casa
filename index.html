@@ -714,7 +714,7 @@ document.getElementById("taskForm").addEventListener("submit", async event => {
  const due_date = document.getElementById("taskDate").value;
  const repeat_rule = repeatCodes[document.getElementById("taskRepeat").value];
  if (!title || !due_date) return;
- if(await sdWrite("sd_tasks",editingTask?"update":"insert",{title,due_date,repeat_rule,category:document.getElementById("taskCategory").value||null,...assignment("taskOwner")},editingTask)){
+ if(await sdWrite("sd_tasks",editingTask?"update":"insert",{title,due_date,repeat_rule,category:document.getElementById("taskCategory").value||"General",...assignment("taskOwner")},editingTask)){
  event.target.reset(); document.getElementById("taskDate").value=todayString(); document.getElementById("taskFormDialog").close();
  }
 });
@@ -852,8 +852,8 @@ renderAll();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.105.0"></script>
 <script src="supabase-config.js?v=1"></script>
-<script src="cloud.js?v=15"></script>
-<script src="calendar.js?v=21"></script><script src="auth.js?v=5"></script>
+<script src="cloud.js?v=16"></script>
+<script src="calendar.js?v=22"></script><script src="auth.js?v=5"></script>
 <script>if("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js?v=2",{updateViaCache:"none"}).catch(console.error);</script>
 <script src="wishes.js?v=21"></script><script src="sheets.js?v=6"></script><script src="tab-swipe.js?v=3"></script><script src="inventory.js?v=2"></script>
 <script src="layout-v45.js?v=1"></script><script src="native-v47.js?v=4"></script></body>
