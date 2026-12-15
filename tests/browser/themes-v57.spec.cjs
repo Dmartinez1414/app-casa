@@ -1,0 +1,25 @@
+const {test,expect}=require("@playwright/test");
+test("personal themes persist and isolate accounts",async({page})=>{
+ await page.route("**/*",r=>new URL(r.request().url()).origin==="http://127.0.0.1:8765"?r.continue():r.abort());
+ await page.goto("/");
+ const account=async(user)=>page.evaluate(user=>{sdContext=user?{user}:null;window.dispatchEvent(new Event("sd-context"));document.getElementById("authScreen").hidden=true;document.getElementById("appContent").hidden=false},user);
+ await account("theme-test-a");
+ await page.locator("#sdThemeOpen").evaluate(b=>b.click());
+ await page.locator("#sdPalette").selectOption("ocean");
+ await page.locator("#sdMode").selectOption("dark");
+ await expect(page.locator("html")).toHaveAttribute("data-sd-mode","dark");
+ await expect(page.locator("html")).toHaveCSS("color-scheme","dark");
+ const ratio=await page.evaluate(()=>{const s=getComputedStyle(document.documentElement);const lum=h=>{const a=h.trim().replace("#","").match(/../g).map(x=>parseInt(x,16)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);return .2126*a[0]+.7152*a[1]+.0722*a[2]};return (lum(s.getPropertyValue("--text"))+.05)/(lum(s.getPropertyValue("--surface"))+.05)});
+ expect(ratio).toBeGreaterThanOrEqual(4.5);
+ await page.reload();await account("theme-test-a");
+ await expect(page.locator("html")).toHaveAttribute("data-sd-palette","ocean");
+ await expect(page.locator("html")).toHaveAttribute("data-sd-mode","dark");
+ await account("theme-test-b");await expect(page.locator("html")).toHaveAttribute("data-sd-palette","original");
+ await account("theme-test-a");await page.locator("#sdThemeOpen").evaluate(b=>b.click());
+ await page.locator("#sdMode").selectOption("system");await page.emulateMedia({colorScheme:"light"});
+ await expect(page.locator("html")).toHaveAttribute("data-sd-mode","light");
+ await page.emulateMedia({colorScheme:"dark"});await expect(page.locator("html")).toHaveAttribute("data-sd-mode","dark");
+ await page.locator("#sdThemeReset").click();await expect(page.locator("html")).toHaveAttribute("data-sd-mode","light");
+ await expect(page.locator("html")).toHaveAttribute("data-sd-palette","original");
+ await account(null);await expect(page.locator("html")).toHaveAttribute("data-sd-palette","original");
+});
