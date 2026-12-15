@@ -1654,3 +1654,24 @@ input:not([type=checkbox]),select,textarea{font-size:16px!important;max-width:10
 .task-swipe>.task-item{background:var(--surface,#fff);touch-action:pan-y}.task-swipe-delete{z-index:0;touch-action:manipulation}.task-swipe.swipe-open>.task-item{transform:translateX(-88px)}
 
 #calDayDialog{padding:24px 16px;box-sizing:border-box}#calDayDialog .entry-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}#calDayDialog .entry-dialog-head h3{margin:0;text-transform:capitalize;min-width:0}#calDayDialog .cal-day-menu{margin-top:24px}#calDayDialog #calEvents{display:grid;gap:10px}#calDayDialog #calDayClose{min-height:44px;flex-shrink:0}
+
+/* Unified motion: compositor-friendly transforms, no layout animation. */
+:root{--sd-motion-fast:150ms;--sd-motion-sheet:320ms;--sd-ease:cubic-bezier(.22,1,.36,1)}
+.entry-dialog[open],#calDialog[open]{animation:sdMotionEnter var(--sd-motion-sheet) var(--sd-ease)}
+@keyframes sdMotionEnter{from{opacity:0;transform:translate3d(0,24px,0) scale(.985)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+.entry-dialog::backdrop,#calDialog::backdrop{animation:sdFadeIn 220ms ease-out}
+@media(max-width:700px){@keyframes sdMotionEnter{from{opacity:.65;transform:translate3d(0,100%,0)}to{opacity:1;transform:translate3d(0,0,0)}}}
+@supports (transition-behavior:allow-discrete) {
+.entry-dialog,#calDialog{opacity:0;transform:translateY(24px);transition:opacity 200ms ease,transform 260ms var(--sd-ease),display 260ms allow-discrete,overlay 260ms allow-discrete}
+.entry-dialog[open],#calDialog[open]{opacity:1;transform:none;animation:none}
+@starting-style{.entry-dialog[open],#calDialog[open]{opacity:0;transform:translateY(24px)}}
+.entry-dialog::backdrop,#calDialog::backdrop{background:transparent;animation:none;transition:background 220ms ease,display 260ms allow-discrete,overlay 260ms allow-discrete}
+.entry-dialog[open]::backdrop,#calDialog[open]::backdrop{background:rgba(30,40,34,.45)}
+@starting-style{.entry-dialog[open]::backdrop,#calDialog[open]::backdrop{background:transparent}}
+@media(max-width:700px){.entry-dialog:not([open]),#calDialog:not([open]){transform:translateY(100%)}@starting-style{.entry-dialog[open],#calDialog[open]{transform:translateY(100%)}}}
+}
+.entry-dialog.sheet-dragging,#calDialog.sheet-dragging{animation:none!important;transition:none!important}
+.task-swipe>.task-item{transition:transform 240ms var(--sd-ease)}
+.nav-item,.primary-button,.cal-cell,.task-choice-group button,.check-button,.cal-add-plan{transition:background-color var(--sd-motion-fast) ease,color var(--sd-motion-fast) ease,opacity var(--sd-motion-fast) ease,transform var(--sd-motion-fast) var(--sd-ease)}
+.primary-button:active,.cal-add-plan:active,.task-choice-group button:active,.check-button:active{transform:scale(.97)}
+@media(prefers-reduced-motion:reduce){.entry-dialog,#calDialog,.entry-dialog::backdrop,#calDialog::backdrop,.task-swipe>.task-item,.nav-item,.primary-button,.cal-cell,.task-choice-group button,.check-button,.cal-add-plan{animation:none!important;transition:none!important}.primary-button:active,.cal-add-plan:active,.task-choice-group button:active,.check-button:active{transform:none}}
