@@ -9,10 +9,10 @@ async function sdRefresh(){
  const ctx=sdContext;if(!ctx||sdLoading||document.hidden)return;
  sdLoading=true;
  try{
- const [t,s]=await Promise.all(["sd_tasks","sd_shopping_items"].map(table=>ctx.sb.from(table).select("*").eq("household_id",ctx.home).order("created_at")));
+ const [t,s]=await Promise.all(["sd_tasks","sd_shopping_items"].map(table=>ctx.sb.from(table).select(table==="sd_tasks"?"*,sd_calendar_events!sd_task_event_home_fk(title)":"*").eq("household_id",ctx.home).order("created_at")));
  if(ctx!==sdContext)return;
  if(t.error||s.error)throw t.error||s.error;
- tasks=t.data.map(x=>({id:x.id,title:x.title,eventId:x.calendar_event_id,owner:sdOwner(x,ctx),assignedId:x.assigned_to_user_id,category:x.category,date:x.due_date||"9999-12-31",repeat:repeatLabels[x.repeat_rule]||"Ninguna",done:x.is_done}));
+ tasks=t.data.map(x=>({id:x.id,title:x.title,eventId:x.calendar_event_id,eventTitle:x.calendar_event_id?(x.sd_calendar_events?.title||x.description?.replace(/^Evento: /,"")||""):"",owner:sdOwner(x,ctx),assignedId:x.assigned_to_user_id,category:x.category,date:x.due_date||"9999-12-31",repeat:repeatLabels[x.repeat_rule]||"Ninguna",done:x.is_done}));
  shopping=s.data.map(x=>({id:x.id,name:x.name,quantity:x.quantity,assignedId:x.assigned_to_user_id,owner:sdOwner(x,ctx),done:x.is_done}));
  const snapshot=JSON.stringify([todayString(),tasks,shopping]);if(snapshot!==sdLastSnapshot&&!document.querySelector("dialog[open]")&&!document.querySelector(".swipe-open")){sdLastSnapshot=snapshot;renderAll()}sdStatus("");
  await sdHomePlans(ctx);
