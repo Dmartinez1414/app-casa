@@ -1,0 +1,96 @@
+@font-face{font-family:DM582;src:url(DMSans_700Bold.ttf);font-weight:700;font-display:swap}
+#auroraOptions:not([hidden]){display:grid;gap:12px}
+#auroraOptions #auroraSync{width:20px;min-height:20px;vertical-align:middle}
+.omniaBack:not([hidden]){display:inline-flex;align-items:center;justify-content:center;min-height:42px;font:700 13px DM582,system-ui;color:var(--primary);text-decoration:none;flex:none}
+html[data-sd-interface=aurora]{
+ --land:url(morning.webp);--mint:#93f3d9;--a-ink:#111f35;--a-blue:#004458;
+ &[data-aurora-sky=sunset]{--land:url(day.webp)}
+ &[data-aurora-sky=night]{--land:url(night.webp)}
+ &[data-sd-palette=original]{--primary:#00766d;--primary-soft:#d6f7ef;--bg:#fcfaf7;--surface:#fffefa;--text:#101b32;--muted:#526272;--border:#182e4320}
+ &:not([data-sd-palette=original]){--mint:color-mix(in srgb,var(--primary) 36%,white)}
+ &[data-aurora-color=Aurora]{--mint:#93f3d9;--primary:#00766d}
+ &[data-aurora-color=Lavanda]{--mint:#dccafa;--primary:#7043a4}
+ &[data-aurora-color=Melocotón]{--mint:#ffcba8;--primary:#99492c}
+ &[data-aurora-color=Océano]{--mint:#ade1fe;--primary:#15618f}
+ &[data-sd-mode=dark]{--bg:#081327;--surface:#12213a;--text:#fafafa;--muted:#c3d4e5;--border:#ffffff26;--primary:var(--mint);--primary-soft:#19374a}
+ & body,& #appContent{color:var(--text);background:var(--bg)!important}
+ & #appContent :is(h1,h2,h3,h4,strong,.nav-item,.owner-segments button){font-family:DM582,system-ui;font-weight:700;letter-spacing:-.025em}
+ & #appContent .v50-compact-title,& #appContent .brand p,& #appContent .avatar{display:none!important}
+ & #appContent .topbar{display:flex!important;position:relative!important;top:auto;background:transparent!important;box-shadow:none;border:0;align-items:center;gap:8px;justify-content:space-between;backdrop-filter:none;padding:calc(10px + env(safe-area-inset-top)) 16px 8px;margin:0}
+ & #appContent .topbar .brand{display:flex!important;align-items:center;opacity:1!important;gap:8px;flex:1}
+ & #appContent .brand h1{font-size:clamp(17px,5vw,24px)!important;letter-spacing:-.04em}
+ & #appContent .brand img{width:32px;height:32px;border-radius:11px}
+ & #appContent .topbar .user-badge{gap:7px;max-width:none}
+ & #appContent .topbar :is(#sdLogout,#sdThemeOpen){height:42px;min-width:42px;padding:4px 7px!important;border-radius:24px}
+ & #appContent .topbar .omniaBack:not([hidden]){padding-inline:6px}
+ & #appContent .topbar:has(.omniaBack:not([hidden])) .brand img{display:none}
+ & #appContent #auroraBanner:not([hidden]){display:flex;flex-direction:column;justify-content:center;padding:16px 6% 60px;min-height:162px;color:white}
+ & #appContent #auroraBanner h2{color:white;letter-spacing:-.045em;font-size:clamp(29px,8.2vw,45px);line-height:1.04;max-width:84%;overflow-wrap:anywhere;margin:0;text-shadow:0 2px 9px #10283888}
+ & #auroraBanner p{color:white;margin:6px 0 0;font-size:15px}
+ & #auroraBanner p::first-letter{text-transform:uppercase}
+ &[data-aurora-size=Compacta] #appContent #auroraBanner:not([hidden]){min-height:90px;padding:4px 5% 42px}
+ &[data-aurora-size=Compacta] #appContent #auroraBanner h2{font-size:25px}
+ &:not([data-aurora-size=Oculta]) #appContent{
+  padding:0!important;position:relative;isolation:isolate;border-radius:0;background:var(--bg)!important;
+  & .topbar:before{content:"";position:absolute;inset:0 0 -162px;background:linear-gradient(110deg,#032c45cf,transparent 90%),var(--land) 72% 54%/cover;z-index:-1;pointer-events:none}
+  & .topbar{z-index:auto!important;isolation:auto;-webkit-backdrop-filter:none}
+  & .topbar :is(.brand h1,#sdThemeOpen,#sdLogout,.omniaBack){color:white!important;background:transparent!important}
+  & .topbar :is(#sdThemeOpen,#sdLogout){background:#052b455e!important}
+  & .layout{position:relative;background:var(--bg);border-radius:29px 29px 0 0;margin:-29px 0 0;padding:16px clamp(13px,4vw,27px);min-height:65vh}
+  & :is(#inicio,#casa,#tareas,#compra) .page-heading>div:first-child{display:none}
+  & .page-heading:not(:has(button)){display:none}
+ }
+ & #appContent :is(.panel,.house-card,.stat-card,.quick-action,.cal-event,.task-item){border-radius:18px;border-color:var(--border);box-shadow:none}
+ & #appContent .v45-bento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ & #appContent .v45-bento>.v45-progress{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:center;justify-items:start;text-align:left;background:radial-gradient(ellipse at 87% -45%,#128d9055 60%,transparent 61%),linear-gradient(110deg,#004652,#047d7b)!important;border:0;border-radius:22px;padding:18px!important;color:white;gap:3px}
+ & #appContent .v45-progress :is(h3,p,strong,button){color:white!important;margin:0}
+ & #appContent .v45-progress h3{font-size:21px}
+ & #appContent .v45-progress button{background:#ffffff19;border:0;padding:6px 10px;min-height:36px;border-radius:20px}
+ & #appContent .v45-ring{grid-column:2;grid-row:1/4;align-self:center;width:88px;margin:0;background:conic-gradient(var(--mint) var(--progress),#ffffff36 0)}
+ & #appContent .v45-ring:before{background:#006366}
+ & #appContent .v45-side{display:contents}
+ & #appContent .v45-bento :is(.stat-card,.v45-new){grid-column:auto;min-width:0;width:100%;margin:0;min-height:90px;border:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;text-align:left;background:color-mix(in srgb,var(--tint,#83dec8) 34%,var(--surface))!important}
+ & #appContent .v45-bento .pink{--tint:#ffb48e}
+ & #appContent .v45-bento .blue{--tint:#8ccafa}
+ & #appContent .v45-bento .v45-new{--tint:#bf9cf3;padding:13px!important}
+ & #appContent .v45-bento :is(.stat-card,.v45-new) :is(strong,small,span){color:var(--text)!important}
+ & #appContent :is(.mobile-nav,.content){background:var(--bg)!important}
+ & #appContent .mobile-nav .nav-item.active,& #appContent .owner-segments button.active,& #appContent #tareas .entry-fab,& #appContent #compra .entry-fab{background:var(--mint)!important;color:#092332!important;border-radius:17px}
+ & #appContent .mobile-nav .nav-item.active *{color:#092332!important}
+ & #appContent .v50-dock-indicator{opacity:0!important}
+ & #appContent :is(#compra,#tareas) .entry-fab{border-radius:50%!important}
+ & #appContent .v50-grocery-group{border-radius:17px;background:color-mix(in srgb,#ffba94 28%,var(--surface));padding:10px}
+ & #appContent .v50-grocery-group:nth-child(even){background:color-mix(in srgb,#78c8ff 28%,var(--surface))}
+ & #appContent .grocery-heading{color:var(--text)}
+ & #appContent .transport-pass{background:linear-gradient(135deg,#056775,#032f45)!important;color:white;border-radius:16px}
+ & #appContent .transport-pass :is(p,strong,small,span){color:white}
+ & #appContent .v51-trip-hero img{content:var(--land);object-fit:cover}
+ & #appContent .cal-event{border-left:4px solid var(--mint)!important}
+ & .entry-dialog{background:var(--surface);color:var(--text)}
+}
+@media(max-width:700px){
+ html[data-sd-interface=aurora]:not([data-aurora-size=Oculta]) #appContent :is(#tareas,#compra) .page-heading{display:none!important}
+ html[data-sd-interface=aurora] #appContent .topbar{padding-inline:12px}
+}
+html[data-sd-interface=aurora][data-sd-mode=dark]:not([data-sd-palette=original]){--mint:#93f3d9}
+html[data-sd-interface=aurora] #appContent .content{padding-inline:0!important}
+html[data-sd-interface=aurora] #appContent .panel :is(.task-swipe,.task-item){background:var(--surface);color:var(--text)}
+html[data-sd-interface=aurora] #appContent .panel :is(.task-information strong,.panel-heading h3,.grocery-heading){color:var(--text)}
+html[data-sd-interface=aurora] #appContent .panel :is(.task-information small,.panel-heading p){color:var(--muted)}
+html[data-sd-interface=aurora] #appContent .v45-progress>p{font-size:14px}
+html[data-sd-interface=aurora] #appContent .v45-progress .text-button{margin-top:5px}
+html[data-sd-interface=aurora] #appContent .owner-segments{background:var(--surface);border:1px solid var(--border)}
+html[data-sd-interface=aurora] .entry-dialog .primary-button{background:var(--mint);color:#082735}
+html[data-sd-interface=aurora] #appContent .v45-bento .stat-card .v48-stat-label{font-size:14px}
+html[data-sd-interface=aurora] #appContent .v45-bento .v45-new small{font-size:13px}
+html[data-sd-interface=aurora] #appContent :is(.v50-grocery-group,.cal-event){margin-bottom:10px}
+html[data-sd-interface=aurora] #appContent .mobile-nav .nav-item{border-radius:16px!important}
+@media(max-width:360px){html[data-sd-interface=aurora] #appContent .topbar .brand h1{font-size:15px!important}}
+html[data-sd-interface=aurora] #appContent .v50-grocery-group{padding:0;overflow:hidden}
+html[data-sd-interface=aurora] #appContent .v50-grocery-group .grocery-heading{padding:12px;background:transparent!important}
+html[data-sd-interface=aurora] #appContent .v50-grocery-group .task-item{border-radius:0;padding:12px!important}
+html[data-sd-interface=aurora] #appContent .task-item .status{font-size:11px}
+html[data-sd-interface=aurora] #appContent .task-information small{font-size:13px!important}
+html[data-sd-interface=aurora] #appContent .task-information strong{font-size:16px!important}
+html[data-sd-interface=aurora] #appContent .task-check-circle{border-color:var(--text)}
+html[data-sd-interface=aurora] #appContent :is(#tareas,#compra) .panel-heading p{display:none}

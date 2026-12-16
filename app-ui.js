@@ -111,7 +111,7 @@ function showSection(section, motionOffset) {
   window.scrollTo({ top: sdScrollPositions.get(section)||0, behavior: "instant" });
   document.querySelectorAll(".nav-item").forEach(b=>{if(b.dataset.section===section)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
   window.dispatchEvent(new CustomEvent("sd-section",{detail:section}));
-  if(previous&&nextView?.animate&&!matchMedia("(prefers-reduced-motion: reduce)").matches){nextView.getAnimations().forEach(a=>a.cancel());const direction=order.indexOf(section)>order.indexOf(previous)?1:-1;nextView.animate([{opacity:.86,transform:`translate3d(${motionOffset??direction*24}px,0,0)`},{opacity:1,transform:"translate3d(0,0,0)"}],{duration:280,easing:"cubic-bezier(.22,1,.36,1)"});}
+  if(previous&&document.documentElement.dataset.sdInterface!=="aurora"&&nextView?.animate&&!matchMedia("(prefers-reduced-motion: reduce)").matches){nextView.getAnimations().forEach(a=>a.cancel());const direction=order.indexOf(section)>order.indexOf(previous)?1:-1;nextView.animate([{opacity:.86,transform:`translate3d(${motionOffset??direction*24}px,0,0)`},{opacity:1,transform:"translate3d(0,0,0)"}],{duration:280,easing:"cubic-bezier(.22,1,.36,1)"});}
 
 }
 
