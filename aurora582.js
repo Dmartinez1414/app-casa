@@ -26,7 +26,7 @@
  const {data,error}=await ctx.sb.from('omnia_profiles').select('sky:prefs->>sky,mode:prefs->>mode,palette:prefs->>palette,name:prefs->>name').eq('user_id',ctx.user).maybeSingle()
  if(id!==seq||ctx!==sdContext)return
  remote=error?null:data
- $('auroraState').textContent=remote?'Preferencias de OMNIA aplicadas.':'Sin perfil disponible. Se usa la apariencia local.'
+ $('auroraState').textContent=remote?'Preferencias de OMNIA aplicadas. Desmarca la casilla para elegir colores, modo y paisaje aquí.':'Sin perfil disponible. Se usa la apariencia local.'
  paint()
  }
  function paint(){
@@ -39,6 +39,7 @@
  $('sdPopColor').closest('label').hidden=root.dataset.sdInterface!=='pop'
  back.hidden=!host&&!active
  sky.disabled=!!r
+ for(const field of [sky,$('sdPalette'),$('sdMode')])field.closest('label').hidden=!!r
  $('sdPalette').disabled=$('sdMode').disabled=!!r
  $('auroraState').hidden=!sync.checked
  const mode=r?.mode||$('sdMode').value

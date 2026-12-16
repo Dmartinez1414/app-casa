@@ -94,3 +94,87 @@ html[data-sd-interface=aurora] #appContent .task-information small{font-size:13p
 html[data-sd-interface=aurora] #appContent .task-information strong{font-size:16px!important}
 html[data-sd-interface=aurora] #appContent .task-check-circle{border-color:var(--text)}
 html[data-sd-interface=aurora] #appContent :is(#tareas,#compra) .panel-heading p{display:none}
+
+/* V58.2.1: pair each foreground with its painted surface, independently of palette. */
+html[data-sd-interface="aurora"][data-sd-mode]{
+ --au-edge:#738292;
+ --au-panel:color-mix(in srgb,var(--mint) 17%,var(--surface));
+ --au-label:#17293b;
+ --au-muted:#405164;
+ --au-accent:#07534f;
+ --au-select:#082735;
+ --au-danger:#882e24;
+ --au-warn-bg:#ffe8de;
+ --au-success:#115b41;
+ --au-ok-bg:#dcf7ed;
+ --muted:var(--au-muted);
+ --border:#9aabba;
+ --surface-card:var(--surface);
+ &[data-sd-mode=dark]{
+  --au-label:#f6f9ff;--au-muted:#cbd9ea;--au-accent:#a5f8e6;--au-edge:#91a7bc;
+  --au-danger:#ffd1c6;--au-warn-bg:#582634;--au-success:#acf5d8;--au-ok-bg:#143f3c;
+  --surface-soft:#1d3049;--border:#607891;
+ }
+ & #appContent :is(.coming-soon,.house-card,.wish-panel,.cal-event,.meal-row,.saving-progress,.travel-search,.v47-wallet,.stay-card,.activity-card,.trip-cover-card,.quick-action:not(.v45-new)){
+  background:var(--au-panel)!important;color:var(--au-label)!important;border-color:var(--border)!important
+ }
+ & #appContent #homePlans .cal-event{background:var(--au-panel)!important;border-left-color:var(--primary)!important}
+ & #appContent :is(.house-card,.coming-soon,.wish-panel,.cal-event,.meal-row,.quick-action,.saving-progress,.travel-search) :is(h3,h4,strong,summary,label,.wish-panel-head){color:var(--au-label)!important}
+ & #appContent :is(.house-card>span,.house-card p,.coming-soon p,.wish-panel p,.cal-event p,.quick-action small,.cal-event small,.task-information small,.panel-heading p){color:var(--au-muted)!important;opacity:1}
+ & #appContent :is(.home-task-heading,.task-period-title,.grocery-heading,.cal-day-heading,.cal-add-plan,.v51-completed){color:var(--au-label)!important}
+ & #appContent :is(.shopping-total,.home-task-heading span,.status,.activity-time,.stay-symbol,.v51-activity-symbol){background:var(--au-panel)!important;color:var(--au-label)!important}
+ & #appContent :is(.home-task-heading.overdue,.delete-button,.entry-error),& dialog :is(.entry-error,.delete-button){color:var(--au-danger)!important}
+ & #appContent :is(.home-task-heading.overdue span,.status.overdue),& :is(.entry-dialog,#calDialog) .delete-button{color:var(--au-danger)!important;background:var(--au-warn-bg)!important}
+ & #appContent .status.done{color:var(--au-success)!important;background:var(--au-ok-bg)!important}
+ & #appContent .task-swipe .is-done .task-information strong{color:var(--au-muted)!important;opacity:1}
+ & #appContent .task-check-circle::before{border-color:var(--au-edge)!important}
+ & #appContent .is-done .task-check-circle::before{background:#05635c!important;border-color:#05635c!important}
+ & :is(#appContent,#sdThemeDialog,dialog.entry-dialog,#calDialog) :is(.task-choice-group button,.v51-choices button,.cal-controls button,.house-card button,.cal-event button,.v51-saving-actions button,.v46-trip-shortcuts button,.v46-inventory-tabs button,.filter-btn,.owner-segments button,.cal-today-row button,.wish-panel .text-button,.entry-dialog-head .text-button,.sd-sheet-save,.cal-add-plan,.cal-cell){
+  color:var(--au-label)!important;background:var(--surface)!important;border-color:var(--au-edge)!important;opacity:1
+ }
+ & :is(#appContent,#sdThemeDialog,dialog.entry-dialog,#calDialog) :is(.task-choice-group button[aria-pressed=true],.v51-choices button[aria-pressed=true],.owner-segments button.active,.filter-btn.active,.cal-cell.chosen,.v46-inventory-tabs button.active,.v46-inventory-tabs button[aria-pressed=true],button.primary-button,.panel-add-circle,.sd-sheet-save,.cal-add-plan,.mobile-nav .nav-item.active){
+  background:var(--mint)!important;color:var(--au-select)!important;border-color:var(--au-edge)!important;opacity:1
+ }
+ & #appContent .cal-cell.outside:not(.chosen){background:var(--surface-soft)!important;color:var(--au-muted)!important}
+ & #appContent :is(.cal-cell.chosen,.nav-item.active,.primary-button,.panel-add-circle) :is(span,strong,small,svg){color:var(--au-select)!important}
+ & :is(#appContent,#sdThemeDialog,dialog.entry-dialog,#calDialog) :is(input:not([type=checkbox],[type=radio],[type=hidden]),select,textarea){
+  color:var(--au-label)!important;background-color:var(--surface)!important;border-color:var(--au-edge)!important;-webkit-text-fill-color:var(--au-label);opacity:1
+ }
+ & :is(input,textarea)::placeholder{color:var(--au-muted)!important;-webkit-text-fill-color:var(--au-muted);opacity:1}
+ & :is(#appContent,dialog) :is(input,textarea,select,button,a):focus-visible{outline:3px solid var(--au-accent);outline-offset:2px}
+ & #appContent .content .transport-pass :is(.pass-head,.pass-route,.pass-stub){background:#063c50!important;color:white!important}
+ & #appContent .content .transport-pass :is(.pass-head,.pass-route,.pass-stub) :is(strong,small,p,span){color:white!important}
+ & #appContent :is(.trip-cover-art span,.v51-trip-hero strong){background:#05253eda!important;color:#fff!important;padding:5px 10px;border-radius:12px}
+ & #appContent .v45-progress{background:linear-gradient(115deg,#003b4e,#006262)!important}
+ & #appContent .v45-progress .text-button{background:#053d48!important;color:white!important}
+ & #appContent .v45-ring:before{background:#00514f}
+ &:not([data-aurora-size=Oculta]) #appContent .topbar:before{background:linear-gradient(110deg,#011b37b5 0%,#001f3852 76%),linear-gradient(180deg,#00132979,transparent 65%),var(--land) 72% 54%/cover}
+ &:not([data-aurora-size=Oculta]) #appContent .topbar :is(.omniaBack,.brand h1,#sdLogout,#sdThemeOpen){color:white!important;text-shadow:0 1px 5px #031931}
+ &[data-aurora-size=Oculta] #appContent .topbar :is(.omniaBack,.brand h1,#sdLogout,#sdThemeOpen){background:var(--surface)!important;color:var(--au-label)!important}
+}
+html[data-sd-interface=aurora][data-sd-mode] #wishBody>.text-button{
+ color:var(--au-label)!important;background:var(--surface)!important;border-color:var(--au-edge)!important
+}
+html[data-sd-interface=aurora] :is(.cal-day-heading,.cal-day-menu) h4{color:var(--au-label)!important}
+html[data-sd-interface=aurora] #appContent .transport-pass :is(.pass-notes,.pass-location){color:#fff!important;background:#063c50!important}
+html[data-sd-interface=aurora] #appContent .transport-pass button.text-button{color:var(--au-label)!important;background:var(--surface)!important}
+html[data-sd-interface=aurora] #appContent .house-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,178px),1fr))}
+html[data-sd-interface=aurora] #appContent .house-grid h3{font-size:18px;line-height:1.28}
+html[data-sd-interface=aurora] #appContent .house-grid .house-card{min-height:0}
+html[data-sd-interface=aurora] #appContent .house-grid .house-card p{line-height:1.45}
+html[data-sd-interface=aurora] #appContent .mobile-nav .nav-item:not(.active){color:var(--au-muted)!important}
+html[data-sd-interface=aurora] #appContent .v45-progress #v45Percent{color:white!important}
+/* Each local theme keeps a distinct accent even with the navy surface. */
+html[data-sd-interface=aurora][data-sd-mode][data-sd-palette=sage]{--mint:#b8e4bc}
+html[data-sd-interface=aurora][data-sd-mode][data-sd-palette=ocean]{--mint:#a7dafa}
+html[data-sd-interface=aurora][data-sd-mode][data-sd-palette=sand]{--mint:#f2d9b2}
+html[data-sd-interface=aurora][data-sd-mode][data-sd-palette=graphite]{--mint:#cbd2e2}
+html[data-sd-interface=aurora][data-sd-mode][data-sd-palette=terracotta]{--mint:#ffbea3}
+html[data-sd-interface=aurora] #sdThemeDialog #auroraOptions label{display:grid;grid-template-columns:1fr;gap:6px}
+html[data-sd-interface=aurora] #sdThemeDialog #auroraOptions label:has(#auroraSync){display:flex;align-items:center;gap:10px}
+html[data-sd-interface=aurora] #sdThemeDialog #auroraSync{flex:0 0 20px}
+html[data-sd-interface=aurora] #sdThemeDialog #auroraState{color:var(--au-muted)}
+html[data-sd-interface=aurora] #sdThemeDialog label[hidden]{display:none!important}
+html[data-sd-interface=aurora] #sdThemeDialog label:has(.v51-choices){display:block;min-width:0}
+html[data-sd-interface=aurora] #sdThemeDialog .v51-choices{grid-column:1/-1;width:100%;margin-top:7px}
+html[data-sd-interface=aurora] #sdThemeDialog #auroraOptions label[hidden]{display:none!important}
